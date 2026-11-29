@@ -954,6 +954,461 @@ select {
   border-color: rgba(239, 68, 68, 0.4);
 }
 
+/* ============================================================================
+   SPRINT 2 : CARD JUICE 2.0 (HOLO SHADERS, 3D TILT TACTILE, SILHOUETTES)
+   ============================================================================ */
+.tcg-card,
+.holo-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --holo-opacity: 0;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  will-change: transform;
+  touch-action: pan-y; /* Fluide au touch sans bloquer le scroll vertical */
+}
+
+.tcg-card.is-tilting,
+.holo-card.is-tilting {
+  transition: transform 0.04s linear;
+  --holo-opacity: 1;
+}
+
+.tcg-card::before,
+.tcg-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 6;
+  opacity: var(--holo-opacity);
+  transition: opacity 0.25s ease;
+}
+
+/* 1. RARE : Reflet spéculaire métallique subtil */
+.tcg-card.rarity-RARE::before {
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    rgba(96, 165, 250, 0.45) 0%,
+    rgba(255, 255, 255, 0.16) 24%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+}
+
+/* 2. EPIC : Reflet prismatique / arc-en-ciel diagonal fluide */
+.tcg-card.rarity-EPIC::before {
+  background:
+    linear-gradient(
+      115deg,
+      transparent 18%,
+      rgba(168, 85, 247, 0.55) 34%,
+      rgba(56, 189, 248, 0.55) 48%,
+      rgba(236, 72, 153, 0.55) 62%,
+      transparent 80%
+    );
+  background-size: 240% 240%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+}
+.tcg-card.rarity-EPIC::after {
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,0.3), transparent 55%);
+  mix-blend-mode: overlay;
+}
+
+/* 3. LEGENDARY : Dorure brillante + particules dorées animées */
+.tcg-card.rarity-LEGENDARY {
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.35), inset 0 0 0 1.5px rgba(253, 224, 71, 0.7);
+}
+.tcg-card.rarity-LEGENDARY::before {
+  opacity: max(0.35, var(--holo-opacity));
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(254, 240, 138, 0.65) 0%, rgba(245, 158, 11, 0.25) 32%, transparent 65%),
+    linear-gradient(125deg, transparent 25%, rgba(253, 224, 71, 0.45) 50%, transparent 75%);
+  background-size: 100% 100%, 220% 220%;
+  background-position: center, var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+}
+.tcg-card.rarity-LEGENDARY::after {
+  opacity: 0.75;
+  background-image:
+    radial-gradient(2px 2px at 18% 28%, #fef08a, transparent),
+    radial-gradient(2.5px 2.5px at 78% 22%, #fbbf24, transparent),
+    radial-gradient(2px 2px at 42% 76%, #fde047, transparent),
+    radial-gradient(1.5px 1.5px at 84% 68%, #fffbeb, transparent),
+    radial-gradient(2px 2px at 26% 60%, #f59e0b, transparent);
+  animation: goldSparkles 3.6s linear infinite;
+  mix-blend-mode: screen;
+}
+
+/* 4. MYTHIC : Cosmique / Néon animé + bordure pulsante + texture foil */
+.tcg-card.rarity-MYTHIC {
+  border: 1.5px solid rgba(244, 63, 94, 0.85);
+  animation: mythicPulse 2.8s ease-in-out infinite;
+}
+.tcg-card.rarity-MYTHIC::before {
+  opacity: 0.85;
+  background:
+    conic-gradient(
+      from 0deg at var(--mx) var(--my),
+      rgba(244, 63, 94, 0.45),
+      rgba(168, 85, 247, 0.45),
+      rgba(34, 211, 238, 0.45),
+      rgba(250, 204, 21, 0.4),
+      rgba(244, 63, 94, 0.45)
+    );
+  mix-blend-mode: color-dodge;
+  animation: mythicFoilShift 5s linear infinite;
+}
+.tcg-card.rarity-MYTHIC::after {
+  opacity: 0.65;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  background-size: 200% 200%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: overlay;
+}
+
+@keyframes goldSparkles {
+  0%, 100% { transform: translateY(0px); opacity: 0.45; }
+  50% { transform: translateY(-8px); opacity: 0.95; }
+}
+
+@keyframes mythicPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(244, 63, 94, 0.55), 0 0 36px rgba(168, 85, 247, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(34, 211, 238, 0.75), 0 0 54px rgba(244, 63, 94, 0.55);
+  }
+}
+
+@keyframes mythicFoilShift {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* Feedback visuel d'achat / déballage */
+.juice-burst {
+  animation: juiceBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes juiceBurst {
+  0% { transform: scale(0.92); filter: brightness(1.9); }
+  45% { transform: scale(1.04); filter: brightness(1.25); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* Cartes manquantes : verre dépoli + silhouette élégante */
+.card-silhouette {
+  position: relative;
+  border-radius: 14px;
+  padding: 14px 10px;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(15, 23, 42, 0.65));
+  border: 1px dashed rgba(148, 163, 184, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(148, 163, 184, 0.85);
+  text-align: center;
+}
+.card-silhouette .silhouette-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.22), rgba(15, 23, 42, 0.7));
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.card-silhouette .silhouette-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(203, 213, 225, 0.6);
+}
+
+/* ============================================================================
+   ALBUM ÉQUIPES LEC
+   ============================================================================ */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.team-summary-pill {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.teams-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.team-banner {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.75));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-left: 4px solid var(--team-accent, #38bdf8);
+  border-radius: 16px;
+  padding: 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.team-banner.is-completed {
+  border-color: rgba(250, 204, 21, 0.55);
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.12);
+}
+
+.team-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.team-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.team-tag-badge {
+  background: var(--team-accent, #38bdf8);
+  color: #020617;
+  font-weight: 900;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  letter-spacing: 0.05em;
+}
+.team-completed-badge {
+  background: linear-gradient(90deg, #f59e0b, #fde047);
+  color: #111827;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.team-progress-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.team-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--team-accent, #38bdf8), #facc15);
+  transition: width 0.35s ease;
+}
+
+.team-roster-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .team-roster-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.team-owned-slot {
+  border-radius: 14px;
+  padding: 12px 10px;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.team-owned-slot .slot-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0.85;
+}
+.team-owned-slot .slot-player {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-top: 8px;
+}
+.team-owned-slot .slot-meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ============================================================================
+   MARKETPLACE & TRADES P2P
+   ============================================================================ */
+.market-subtabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.subtab-btn {
+  background: rgba(30, 41, 59, 0.75);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.subtab-btn.active {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #fff;
+  border-color: transparent;
+}
+.badge-count {
+  background: #ef4444;
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  margin-left: 6px;
+}
+
+.market-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.market-toolbar input,
+.market-toolbar select,
+.panel-card input,
+.panel-card select {
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+.market-toolbar input { flex: 1; min-width: 200px; }
+
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.market-card {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.market-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+.market-price {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #38bdf8;
+}
+.lock-pill {
+  font-size: 0.7rem;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.panel-card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  margin-bottom: 14px;
+}
+
+.trades-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.trades-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.trade-row {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.trade-actions {
+  display: flex;
+  gap: 8px;
+}
+.subsection-title {
+  margin: 14px 0 10px;
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
 .hidden {
   display: none !important;
 }

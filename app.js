@@ -1,197 +1,760 @@
-(() => {
-  "use strict";
+/* ============================================================================
+   LOL PRO TCG — APP.JS COMPLET (SPRINT 1 + SPRINT 2)
+   Auth Discord + Supabase RPC + Boosters + Classeur + Équipes LEC + Marché P2P
+   ============================================================================ */
 
-  /* ========================================================================
-   * 1. CONFIGURATION SUPABASE & CONSTANTES DU JEU
-   * ======================================================================== */
-  const SUPABASE_URL = "https://yehcccqlgsjjuinwqcpm.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_Bia1UrR8czBCXQUHxDmzTA_JoaOJ3q0";
+const SUPABASE_URL = "https://yehcccqlgsjjuinwqcpm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Bia1UrR8czBCXQUHxDmzTA_JoaOJ3q0"; 
 
-  const CONFIG = {
-    FREE_PACK_COOLDOWN_SECONDS: 60, // Synchronisé avec v_cooldown_sec en SQL
-    PACK_SHOP_PRICE: 100,
-    PITY_THRESHOLD: 20,
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    DISENCHANT_VALUES: {
-      COMMON: 5,
-      RARE: 20,
-      EPIC: 100,
-      LEGENDARY: 400,
-      MYTHIC: 1600,
-    },
+const CONFIG = {
+  FREE_COOLDOWN_SEC: 60,
+  SHOP_PACK_PRICE: 100,
+  PITY_THRESHOLD: 20,
+  DISENCHANT_VALUES: {
+    COMMON: 5,
+    RARE: 20,
+    EPIC: 100,
+    LEGENDARY: 400,
+    MYTHIC: 1600,
+  },
+};
 
-    RARITY_ORDER: {
-      MYTHIC: 5,
-      LEGENDARY: 4,
-      EPIC: 3,
-      RARE: 2,
-      COMMON: 1,
-    },
+const LEC_TEAMS = [
+  { code: "G2",   name: "G2 Esports",    accent: "#e11d48" },
+  { code: "FNC",  name: "Fnatic",        accent: "#f97316" },
+  { code: "KC",   name: "Karmine Corp",  accent: "#38bdf8" },
+  { code: "MKOI", name: "Movistar KOI",  accent: "#a855f7" },
+  { code: "VIT",  name: "Team Vitality", accent: "#facc15" },
+  { code: "BDS",  name: "Team BDS",      accent: "#ec4899" },
+  { code: "GX",   name: "GIANTX",        accent: "#22d3ee" },
+  { code: "TH",   name: "Team Heretics", accent: "#ef4444" },
+  { code: "SK",   name: "SK Gaming",     accent: "#3b82f6" },
+  { code: "RGE",  name: "Rogue",         accent: "#60a5fa" },
+];
 
-    RARITY_LABELS: {
-      COMMON: "Commune",
-      RARE: "Rare",
-      EPIC: "Épique",
-      LEGENDARY: "Légendaire",
-      MYTHIC: "Mythique",
-    },
-  };
+const ROLE_ORDER = ["TOP", "JGL", "MID", "ADC", "SUP"];
+const RARITY_RANK = { MYTHIC: 5, LEGENDARY: 4, EPIC: 3, RARE: 2, COMMON: 1 };
 
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+function escapeHTML(str) {
+  return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[m]));
+}
 
-  /* ========================================================================
-   * 2. COMPOSANT CARTE, FALLBACK SVG & EFFET 3D TILT + HOLO
-   * ======================================================================== */
-  const ROLE_SVGS = {
-    TOP: `<svg class="role-fallback-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h11v3H7v8H4V4zm16 16H9v-3h8V9h3v11zm-9-9h4v4h-4v-4z"/></svg>`,
-    JGL: `<svg class="role-fallback-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L8 9h3l-3 6h3l-2 7 8-9h-3l3-6h-3l2-5z"/></svg>`,
-    MID: `<svg class="role-fallback-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v3H7v4H4V4zm16 16h-7v-3h4v-4h3v7zM5.5 18.5L18.5 5.5l2 2-13 13-2-2z"/></svg>`,
-    ADC: `<svg class="role-fallback-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 4a6 6 0 11-6 6 6 6 0 016-6zm0 3a3 3 0 103 3 3 3 0 00-3-3z"/></svg>`,
-    SUP: `<svg class="role-fallback-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4zm-1 6v3H8v2h3v3h2v-3h3v-2h-3V8h-2z"/></svg>`,
-  };
+/* ============================================================================
+   1. CARD JUICE 2.0 (3D TILT DESKTOP & MOBILE + HAPTIQUE)
+   ============================================================================ */
+const CardJuice = {
+  bindTilt(container = document) {
+    container.querySelectorAll(".tcg-card, .holo-card").forEach((card) => {
+      if (card.dataset.juiceBound === "1") return;
+      card.dataset.juiceBound = "1";
 
-  const CardRenderer = {
-    createCardElement(card) {
-      const hasHolo = card.rarity !== "COMMON";
-      const el = document.createElement("article");
-      el.className = `tcg-card rarity-${card.rarity} ${hasHolo ? "has-holo" : ""}`;
+      let rafId = null;
 
-      const statsEntries = [
-        ["LAN", card.stats.laning],
-        ["MEC", card.stats.mechanics],
-        ["MAC", card.stats.macro],
-        ["TF", card.stats.teamfight],
-        ["CLU", card.stats.clutch],
-      ];
+      const applyTilt = (clientX, clientY) => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+          const py = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+          const rx = (0.5 - py) * 18;
+          const ry = (px - 0.5) * 18;
 
-      const statsHtml = statsEntries
-        .map(
-          ([label, val]) => `
-          <div class="stat-row">
-            <span class="stat-name">${label}</span>
-            <div class="stat-track">
-              <div class="stat-fill" style="width:${Math.min(100, val)}%"></div>
-            </div>
-            <span class="stat-val">${val}</span>
-          </div>`
-        )
-        .join("");
-
-      el.innerHTML = `
-        <div class="holo-glare"></div>
-
-        <div class="card-header">
-          <div class="card-ovr-box">
-            <span class="card-ovr">${card.ovr}</span>
-            <span class="card-role">${card.role}</span>
-          </div>
-          <div class="card-badges">
-            <span class="team-crest">${card.team}</span>
-            <span class="rarity-pill">${CONFIG.RARITY_LABELS[card.rarity]}</span>
-          </div>
-        </div>
-
-        <div class="card-portrait">
-          ${ROLE_SVGS[card.role] || ROLE_SVGS.MID}
-        </div>
-
-        <div class="card-name-bar">
-          <div class="card-player-name">${card.player_name}</div>
-          <div class="card-meta">${card.league} • ${card.card_number}</div>
-        </div>
-
-        <div class="card-stats">${statsHtml}</div>
-      `;
-
-      if (card.image_url) {
-        const img = new Image();
-        img.alt = card.player_name;
-        img.onload = () => {
-          const portraitBox = el.querySelector(".card-portrait");
-          portraitBox.innerHTML = "";
-          portraitBox.appendChild(img);
-        };
-        img.src = card.image_url;
-      }
-
-      this.attach3DTilt(el);
-      return el;
-    },
-
-    attach3DTilt(cardEl) {
-      const MAX_TILT = 14;
-
-      const handleMove = (clientX, clientY) => {
-        const rect = cardEl.getBoundingClientRect();
-        const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-
-        cardEl.classList.add("is-tilting");
-        cardEl.style.setProperty("--rx", `${((0.5 - py) * 2 * MAX_TILT).toFixed(2)}deg`);
-        cardEl.style.setProperty("--ry", `${((px - 0.5) * 2 * MAX_TILT).toFixed(2)}deg`);
-        cardEl.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-        cardEl.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+          card.classList.add("is-tilting");
+          card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+          card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+          card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+        });
       };
 
       const resetTilt = () => {
-        cardEl.classList.remove("is-tilting");
-        cardEl.style.setProperty("--rx", "0deg");
-        cardEl.style.setProperty("--ry", "0deg");
-        cardEl.style.setProperty("--mx", "50%");
-        cardEl.style.setProperty("--my", "50%");
+        if (rafId) cancelAnimationFrame(rafId);
+        card.classList.remove("is-tilting");
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--mx", "50%");
+        card.style.setProperty("--my", "50%");
       };
 
-      cardEl.addEventListener("mousemove", (e) => handleMove(e.clientX, e.clientY));
-      cardEl.addEventListener("mouseleave", resetTilt);
-      cardEl.addEventListener(
+      card.addEventListener("pointermove", (e) => applyTilt(e.clientX, e.clientY));
+      card.addEventListener("pointerleave", resetTilt);
+      card.addEventListener(
         "touchmove",
         (e) => {
           if (e.touches.length === 1) {
-            handleMove(e.touches[0].clientX, e.touches[0].clientY);
+            applyTilt(e.touches[0].clientX, e.touches[0].clientY);
           }
         },
         { passive: true }
       );
-      cardEl.addEventListener("touchend", resetTilt);
-    },
+      card.addEventListener("touchend", resetTilt);
+      card.addEventListener("touchcancel", resetTilt);
+    });
+  },
 
-    spawnHitParticles(slotEl, rarity) {
-      const color = rarity === "MYTHIC" ? "#ff1e56" : "#f59e0b";
-      const count = rarity === "MYTHIC" ? 26 : 16;
+  feedback(element, rarity = "COMMON") {
+    if (element) {
+      element.classList.remove("juice-burst");
+      void element.offsetWidth;
+      element.classList.add("juice-burst");
+    }
+    if (!navigator.vibrate) return;
+    const patterns = {
+      MYTHIC: [40, 30, 80, 30, 120],
+      LEGENDARY: [35, 25, 70],
+      EPIC: [30, 20, 30],
+      RARE: [20],
+      COMMON: [10],
+    };
+    navigator.vibrate(patterns[rarity] || [15]);
+  },
+};
 
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement("span");
-        dot.className = "burst-particle";
-        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
-        const distance = 90 + Math.random() * 110;
-        dot.style.background = i % 2 === 0 ? color : "#ffffff";
-        dot.style.setProperty("--tx", `${Math.cos(angle) * distance}px`);
-        dot.style.setProperty("--ty", `${Math.sin(angle) * distance}px`);
-        slotEl.appendChild(dot);
-        setTimeout(() => dot.remove(), 900);
+/* ============================================================================
+   2. RENDU DES CARTES (BOOSTER + CLASSEUR)
+   ============================================================================ */
+const CardRenderer = {
+  getRoleBadge(role) {
+    const map = { TOP: "🛡️ TOP", JGL: "🌲 JGL", MID: "⚡ MID", ADC: "🏹 ADC", SUP: "✨ SUP" };
+    return map[role] || escapeHTML(role);
+  },
+
+  renderCardInner(card, options = {}) {
+    const { isNew = false, count = 0, lockedCount = 0 } = options;
+    const stats = card.stats || {};
+    const imgBlock = card.image_url
+      ? `<img class="card-portrait" src="${escapeHTML(card.image_url)}" alt="${escapeHTML(card.player_name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+         <div class="card-avatar-fallback" style="display:none">${escapeHTML(card.role)}</div>`
+      : `<div class="card-avatar-fallback">${escapeHTML(card.role)}</div>`;
+
+    return `
+      <div class="holo-glare"></div>
+      <div class="card-top">
+        <span class="card-ovr">${card.ovr}</span>
+        <span class="card-role">${this.getRoleBadge(card.role)}</span>
+        <span class="card-team">${escapeHTML(card.team)}</span>
+      </div>
+      <div class="card-art">
+        ${imgBlock}
+        ${isNew ? `<span class="badge-new">NEW</span>` : ""}
+        ${count > 1 ? `<span class="badge-qty">x${count}</span>` : ""}
+        ${lockedCount > 0 ? `<span class="lock-pill">🔒 ${lockedCount}</span>` : ""}
+      </div>
+      <div class="card-info">
+        <div class="card-name">${escapeHTML(card.player_name)}</div>
+        <div class="card-meta">
+          <span class="rarity-label">${escapeHTML(card.rarity)}</span>
+          <span class="card-num">#${escapeHTML(card.card_number)}</span>
+        </div>
+        <div class="card-stats">
+          <span>LAN <b>${stats.laning ?? "-"}</b></span>
+          <span>MEC <b>${stats.mechanics ?? "-"}</b></span>
+          <span>MAC <b>${stats.macro ?? "-"}</b></span>
+          <span>TF <b>${stats.teamfight ?? "-"}</b></span>
+          <span>CLU <b>${stats.clutch ?? "-"}</b></span>
+        </div>
+      </div>
+    `;
+  },
+
+  createPackCard(card, isNew) {
+    const wrapper = document.createElement("div");
+    wrapper.className = `card-slot rarity-${card.rarity}`;
+    wrapper.innerHTML = `
+      <div class="card-flipper">
+        <div class="card-face card-back rarity-hint-${card.rarity}">
+          <div class="card-back-emblem">LEC 2026</div>
+          <div class="card-back-sub">Cliquer pour révéler</div>
+        </div>
+        <div class="card-face card-front tcg-card holo-card rarity-${card.rarity}">
+          ${this.renderCardInner(card, { isNew })}
+        </div>
+      </div>
+    `;
+
+    const flipper = wrapper.querySelector(".card-flipper");
+    const front = wrapper.querySelector(".card-front");
+
+    const reveal = () => {
+      if (flipper.classList.contains("is-flipped") || flipper.classList.contains("flipped")) return;
+      flipper.classList.add("is-flipped", "flipped");
+      if (card.rarity === "LEGENDARY" || card.rarity === "MYTHIC") {
+        wrapper.classList.add("hit-shake");
       }
-    },
-  };
+      CardJuice.feedback(front, card.rarity);
+    };
 
-  /* ========================================================================
-   * 3. CONTRÔLEUR UI CONNECTÉ À SUPABASE
-   * ======================================================================== */
-  const App = {
-    catalog: [],
-    user: null,
-    profile: null,
-    inventory: [],
-    isBusy: false,
-    toastTimer: null,
+    wrapper.addEventListener("click", reveal);
+    wrapper.revealCard = reveal;
+    return wrapper;
+  },
+};
 
-    async init() {
-      this.cacheDOM();
-      this.bindEvents();
-      this.startCooldownTicker();
+/* ============================================================================
+   3. SPRINT 2 : ALBUM ÉQUIPES LEC, MARKETPLACE & ÉCHANGES DIRECTS P2P
+   ============================================================================ */
+const Sprint2 = {
+  app: null,
+  marketListings: [],
+  trades: [],
+  partners: [],
+  bound: false,
 
-      // Affiche une éventuelle erreur renvoyée par Discord/Supabase dans l'URL
-      const urlParams = new URLSearchParams(window.location.search);
+  init(appRef) {
+    this.app = appRef;
+    if (this.bound) return;
+    this.bound = true;
+
+    // Sous-onglets du Marché
+    document.querySelectorAll(".subtab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const view = btn.dataset.marketView;
+        document.querySelectorAll(".market-view").forEach((v) => v.classList.add("hidden"));
+        document.getElementById(`market-view-${view}`)?.classList.remove("hidden");
+        if (view === "buy" || view === "sell") this.loadMarket();
+        if (view === "trades") this.loadTrades();
+      });
+    });
+
+    // Filtres Hôtel des Ventes
+    document.getElementById("market-search")?.addEventListener("input", () => this.renderMarket());
+    document.getElementById("market-rarity-filter")?.addEventListener("change", () => this.renderMarket());
+    document.getElementById("btn-refresh-market")?.addEventListener("click", () => this.loadMarket());
+
+    // Formulaire : Mettre en vente
+    document.getElementById("form-list-card")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await this.handleListCard();
+    });
+
+    // Formulaire : Proposer un trade
+    document.getElementById("form-create-trade")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await this.handleCreateTrade();
+    });
+  },
+
+  async refresh() {
+    if (!this.app?.user) return;
+    this.renderTeams();
+    this.populateSellAndTradeSelects();
+    await Promise.all([this.loadMarket(), this.loadTrades()]);
+    CardJuice.bindTilt(document);
+  },
+
+  getCardById(cardId) {
+    return this.app.catalog.find((c) => c.id === cardId);
+  },
+
+  /* ---------- ALBUM COLLECTOR PAR ÉQUIPES LEC ---------- */
+  renderTeams() {
+    const grid = document.getElementById("teams-grid");
+    if (!grid || !this.app?.catalog?.length) return;
+
+    const completedSet = new Set(this.app.profile?.completed_teams || []);
+    const ownedUnlocked = new Set(
+      (this.app.inventory || []).filter((i) => !i.is_locked).map((i) => i.card_id)
+    );
+
+    const summaryEl = document.getElementById("ui-teams-completed");
+    if (summaryEl) summaryEl.textContent = `${completedSet.size}/${LEC_TEAMS.length}`;
+
+    grid.innerHTML = LEC_TEAMS.map((team) => {
+      const teamCards = ROLE_ORDER.map((role) =>
+        this.app.catalog.find((c) => c.team === team.code && c.role === role)
+      ).filter(Boolean);
+
+      const ownedCount = teamCards.filter((c) => ownedUnlocked.has(c.id)).length;
+      const isClaimed = completedSet.has(team.code);
+      const canClaim = !isClaimed && teamCards.length === 5 && ownedCount === 5;
+      const pct = Math.round((ownedCount / 5) * 100);
+
+      const slotsHTML = teamCards
+        .map((card) => {
+          if (!ownedUnlocked.has(card.id)) {
+            return `
+              <div class="card-silhouette" title="Carte manquante (${escapeHTML(card.role)})">
+                <div class="silhouette-avatar">${escapeHTML(card.role)}</div>
+                <div class="silhouette-name">${escapeHTML(card.player_name)}</div>
+                <small>${escapeHTML(card.rarity)}</small>
+              </div>
+            `;
+          }
+          return `
+            <div class="tcg-card holo-card team-owned-slot rarity-${card.rarity}">
+              <div class="slot-top">
+                <span>${escapeHTML(card.role)}</span>
+                <span>OVR ${card.ovr}</span>
+              </div>
+              <div class="slot-player">${escapeHTML(card.player_name)}</div>
+              <div class="slot-meta">
+                <span>${escapeHTML(card.rarity)}</span>
+                <span>#${escapeHTML(card.card_number)}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const actionHTML = isClaimed
+        ? `<span class="team-completed-badge">✓ Complété (+300 Ess.)</span>`
+        : canClaim
+          ? `<button class="btn btn-primary btn-claim-team" data-team="${team.code}">Réclamer +300 Essences</button>`
+          : `<span class="muted">${ownedCount} / 5 joueurs obtenus</span>`;
+
+      return `
+        <article class="team-banner ${isClaimed ? "is-completed" : ""}" style="--team-accent:${team.accent}">
+          <div class="team-banner-head">
+            <div class="team-title-wrap">
+              <span class="team-tag-badge">${team.code}</span>
+              <h3>${escapeHTML(team.name)}</h3>
+            </div>
+            <div>${actionHTML}</div>
+          </div>
+          <div class="team-progress-bar">
+            <div class="team-progress-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="team-roster-slots">${slotsHTML}</div>
+        </article>
+      `;
+    }).join("");
+
+    grid.querySelectorAll(".btn-claim-team").forEach((btn) => {
+      btn.addEventListener("click", () => this.handleClaimTeam(btn.dataset.team, btn));
+    });
+
+    CardJuice.bindTilt(grid);
+  },
+
+  async handleClaimTeam(teamCode, btnEl) {
+    btnEl.disabled = true;
+    const { data, error } = await sb.rpc("claim_team_reward", { p_team: teamCode });
+    if (error || !data?.ok) {
+      this.app.showToast(data?.error || error?.message || "Erreur lors de la réclamation.");
+      btnEl.disabled = false;
+      return;
+    }
+    CardJuice.feedback(btnEl.closest(".team-banner"), "LEGENDARY");
+    this.app.showToast(`🏆 Équipe ${teamCode} complétée ! +${data.reward} Essences.`);
+    await this.app.syncPlayerData();
+  },
+
+  /* ---------- MARKETPLACE (HÔTEL DES VENTES) ---------- */
+  async loadMarket() {
+    const { data, error } = await sb.rpc("get_market_feed");
+    if (error) {
+      console.error("[Market Error]", error);
+      return;
+    }
+    this.marketListings = Array.isArray(data) ? data : [];
+    this.renderMarket();
+  },
+
+  renderMarket() {
+    const buyGrid = document.getElementById("market-listings-grid");
+    const myGrid = document.getElementById("my-listings-grid");
+    if (!buyGrid || !myGrid) return;
+
+    const query = (document.getElementById("market-search")?.value || "").trim().toLowerCase();
+    const rarityFilter = document.getElementById("market-rarity-filter")?.value || "ALL";
+    const me = this.app.user?.id;
+
+    const otherListings = this.marketListings.filter((item) => {
+      if (item.seller_id === me) return false;
+      const card = this.getCardById(item.card_id);
+      if (!card) return false;
+      if (rarityFilter !== "ALL" && card.rarity !== rarityFilter) return false;
+      if (query && !`${card.player_name} ${card.team} ${card.role}`.toLowerCase().includes(query)) return false;
+      return true;
+    });
+
+    const myListings = this.marketListings.filter((item) => item.seller_id === me);
+
+    buyGrid.innerHTML = otherListings.length
+      ? otherListings
+          .map((item) => {
+            const card = this.getCardById(item.card_id);
+            return `
+              <div class="market-card holo-card rarity-${card.rarity}">
+                <div class="market-card-head">
+                  <span>${escapeHTML(card.team)} • ${escapeHTML(card.role)}</span>
+                  <span>Vendeur : <strong>${escapeHTML(item.seller_name)}</strong></span>
+                </div>
+                <div>
+                  <h4>${escapeHTML(card.player_name)} <small>(OVR ${card.ovr})</small></h4>
+                  <small class="muted">${escapeHTML(card.rarity)} • #${escapeHTML(card.card_number)}</small>
+                </div>
+                <div class="market-card-head">
+                  <span class="market-price">◆ ${item.price_essences} Ess.</span>
+                  <button class="btn btn-primary btn-buy-listing" data-id="${item.id}" data-rarity="${card.rarity}">
+                    Acheter
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("")
+      : `<p class="muted">Aucune offre disponible pour le moment.</p>`;
+
+    myGrid.innerHTML = myListings.length
+      ? myListings
+          .map((item) => {
+            const card = this.getCardById(item.card_id);
+            return `
+              <div class="market-card">
+                <div class="market-card-head">
+                  <span>${escapeHTML(card.team)} • ${escapeHTML(card.role)}</span>
+                  <span class="lock-pill">🔒 En vente</span>
+                </div>
+                <h4>${escapeHTML(card.player_name)} (${escapeHTML(card.rarity)})</h4>
+                <div class="market-card-head">
+                  <span class="market-price">◆ ${item.price_essences} Ess.</span>
+                  <button class="btn btn-secondary btn-cancel-listing" data-id="${item.id}">Annuler</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("")
+      : `<p class="muted">Tu n'as aucune carte en vente actuellement.</p>`;
+
+    buyGrid.querySelectorAll(".btn-buy-listing").forEach((btn) => {
+      btn.addEventListener("click", () => this.handleBuyListing(btn.dataset.id, btn.dataset.rarity, btn));
+    });
+    myGrid.querySelectorAll(".btn-cancel-listing").forEach((btn) => {
+      btn.addEventListener("click", () => this.handleCancelListing(btn.dataset.id, btn));
+    });
+
+    CardJuice.bindTilt(buyGrid);
+  },
+
+  async handleListCard() {
+    const userCardId = document.getElementById("sell-card-select")?.value;
+    const price = parseInt(document.getElementById("sell-price-input")?.value, 10);
+    const protectLast = document.getElementById("sell-protect-last")?.checked ?? true;
+
+    if (!userCardId) return this.app.showToast("Sélectionne une carte disponible.");
+
+    const { data, error } = await sb.rpc("list_card_on_market", {
+      p_user_card_id: userCardId,
+      p_price: price,
+      p_protect_last: protectLast,
+    });
+
+    if (error || !data?.ok) {
+      return this.app.showToast(data?.error || error?.message || "Impossible de publier l'offre.");
+    }
+
+    this.app.showToast(`Carte mise en vente pour ${price} Essences !`);
+    await this.app.syncPlayerData();
+  },
+
+  async handleBuyListing(listingId, rarity, btnEl) {
+    btnEl.disabled = true;
+    const { data, error } = await sb.rpc("buy_card_from_market", { p_listing_id: listingId });
+    if (error || !data?.ok) {
+      this.app.showToast(data?.error || error?.message || "Achat impossible.");
+      btnEl.disabled = false;
+      return;
+    }
+    CardJuice.feedback(btnEl.closest(".market-card"), rarity);
+    this.app.showToast(`Achat validé ! (-${data.paid} Essences)`);
+    await this.app.syncPlayerData();
+  },
+
+  async handleCancelListing(listingId, btnEl) {
+    btnEl.disabled = true;
+    const { data, error } = await sb.rpc("cancel_market_listing", { p_listing_id: listingId });
+    if (error || !data?.ok) {
+      this.app.showToast(data?.error || error?.message || "Annulation impossible.");
+      btnEl.disabled = false;
+      return;
+    }
+    this.app.showToast("Offre annulée, ta carte est de nouveau libre.");
+    await this.app.syncPlayerData();
+  },
+
+  /* ---------- ÉCHANGES DIRECTS P2P ---------- */
+  async loadTrades() {
+    const [tradesRes, partnersRes] = await Promise.all([
+      sb.rpc("get_my_trades"),
+      sb.rpc("get_trade_partners"),
+    ]);
+
+    if (!tradesRes.error) this.trades = Array.isArray(tradesRes.data) ? tradesRes.data : [];
+    if (!partnersRes.error) this.partners = Array.isArray(partnersRes.data) ? partnersRes.data : [];
+
+    this.populateSellAndTradeSelects();
+    this.renderTrades();
+  },
+
+  populateSellAndTradeSelects() {
+    const unlocked = (this.app.inventory || []).filter((i) => !i.is_locked);
+    const counts = unlocked.reduce((acc, i) => ((acc[i.card_id] = (acc[i.card_id] || 0) + 1), acc), {});
+
+    const cardOptions = unlocked
+      .map((item) => {
+        const card = this.getCardById(item.card_id);
+        if (!card) return "";
+        return `<option value="${item.id}">${escapeHTML(card.player_name)} (${escapeHTML(card.team)} • ${escapeHTML(card.rarity)}) — x${counts[item.card_id]}</option>`;
+      })
+      .join("");
+
+    const emptyOpt = `<option value="">Aucune carte libre</option>`;
+    const sellSel = document.getElementById("sell-card-select");
+    const myTradeSel = document.getElementById("trade-my-card-select");
+    if (sellSel) sellSel.innerHTML = cardOptions || emptyOpt;
+    if (myTradeSel) myTradeSel.innerHTML = cardOptions || emptyOpt;
+
+    const partnerSel = document.getElementById("trade-partner-select");
+    if (partnerSel) {
+      partnerSel.innerHTML = this.partners.length
+        ? this.partners.map((p) => `<option value="${p.id}">${escapeHTML(p.username)}</option>`).join("")
+        : `<option value="">Aucun autre joueur inscrit</option>`;
+    }
+
+    const wantedSel = document.getElementById("trade-wanted-card-select");
+    if (wantedSel && !wantedSel.options.length && this.app.catalog.length) {
+      wantedSel.innerHTML = this.app.catalog
+        .map((c) => `<option value="${c.id}">${escapeHTML(c.player_name)} (${escapeHTML(c.team)} • ${escapeHTML(c.role)} • ${escapeHTML(c.rarity)})</option>`)
+        .join("");
+    }
+  },
+
+  renderTrades() {
+    const incomingEl = document.getElementById("trades-incoming-list");
+    const outgoingEl = document.getElementById("trades-outgoing-list");
+    const badgeEl = document.getElementById("ui-trades-badge");
+    if (!incomingEl || !outgoingEl) return;
+
+    const me = this.app.user?.id;
+    const incoming = this.trades.filter((t) => t.receiver_id === me);
+    const outgoing = this.trades.filter((t) => t.sender_id === me);
+
+    if (badgeEl) {
+      badgeEl.textContent = incoming.length;
+      badgeEl.classList.toggle("hidden", incoming.length === 0);
+    }
+
+    incomingEl.innerHTML = incoming.length
+      ? incoming
+          .map((t) => {
+            const offered = this.getCardById(t.sender_card_id);
+            const wanted = this.getCardById(t.receiver_card_id);
+            return `
+              <div class="trade-row">
+                <div><strong>${escapeHTML(t.sender_name)}</strong> te propose :</div>
+                <div>
+                  Tu reçois : <strong>${escapeHTML(offered?.player_name)}</strong> (${escapeHTML(offered?.rarity)})<br/>
+                  Tu donnes : <strong>${escapeHTML(wanted?.player_name)}</strong> (${escapeHTML(wanted?.rarity)})
+                </div>
+                <div class="trade-actions">
+                  <button class="btn btn-primary btn-accept-trade" data-id="${t.id}">Accepter</button>
+                  <button class="btn btn-secondary btn-reject-trade" data-id="${t.id}">Refuser</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("")
+      : `<p class="muted">Aucune proposition reçue.</p>`;
+
+    outgoingEl.innerHTML = outgoing.length
+      ? outgoing
+          .map((t) => {
+            const offered = this.getCardById(t.sender_card_id);
+            const wanted = this.getCardById(t.receiver_card_id);
+            return `
+              <div class="trade-row">
+                <div>Envoyé à <strong>${escapeHTML(t.receiver_name)}</strong></div>
+                <div>
+                  Tu donnes : <strong>${escapeHTML(offered?.player_name)}</strong> (${escapeHTML(offered?.rarity)})<br/>
+                  Tu demandes : <strong>${escapeHTML(wanted?.player_name)}</strong> (${escapeHTML(wanted?.rarity)})
+                </div>
+                <div class="trade-actions">
+                  <button class="btn btn-secondary btn-cancel-trade" data-id="${t.id}">Annuler</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("")
+      : `<p class="muted">Aucune proposition envoyée.</p>`;
+
+    incomingEl.querySelectorAll(".btn-accept-trade").forEach((btn) => {
+      btn.addEventListener("click", () => this.handleAcceptTrade(btn.dataset.id, btn));
+    });
+    incomingEl.querySelectorAll(".btn-reject-trade").forEach((btn) => {
+      btn.addEventListener("click", () => this.handleResolveTrade(btn.dataset.id, "REJECT", btn));
+    });
+    outgoingEl.querySelectorAll(".btn-cancel-trade").forEach((btn) => {
+      btn.addEventListener("click", () => this.handleResolveTrade(btn.dataset.id, "CANCEL", btn));
+    });
+  },
+
+  async handleCreateTrade() {
+    const partnerId = document.getElementById("trade-partner-select")?.value;
+    const myCardId = document.getElementById("trade-my-card-select")?.value;
+    const wantedId = document.getElementById("trade-wanted-card-select")?.value;
+
+    if (!partnerId || !myCardId || !wantedId) {
+      return this.app.showToast("Remplis tous les champs de l'échange.");
+    }
+
+    const { data, error } = await sb.rpc("create_trade_offer", {
+      p_receiver_id: partnerId,
+      p_sender_user_card_id: myCardId,
+      p_receiver_card_id: wantedId,
+    });
+
+    if (error || !data?.ok) {
+      return this.app.showToast(data?.error || error?.message || "Impossible d'envoyer l'échange.");
+    }
+
+    this.app.showToast("Proposition d'échange envoyée !");
+    await this.app.syncPlayerData();
+  },
+
+  async handleAcceptTrade(tradeId, btnEl) {
+    btnEl.disabled = true;
+    const { data, error } = await sb.rpc("accept_trade_offer", { p_trade_id: tradeId });
+    if (error || !data?.ok) {
+      this.app.showToast(data?.error || error?.message || "Échange impossible.");
+      btnEl.disabled = false;
+      return;
+    }
+    CardJuice.feedback(btnEl.closest(".trade-row"), "EPIC");
+    this.app.showToast("Échange conclu ! Les cartes ont été transférées.");
+    await this.app.syncPlayerData();
+  },
+
+  async handleResolveTrade(tradeId, action, btnEl) {
+    btnEl.disabled = true;
+    const { data, error } = await sb.rpc("resolve_trade_offer", {
+      p_trade_id: tradeId,
+      p_action: action,
+    });
+    if (error || !data?.ok) {
+      this.app.showToast(data?.error || error?.message || "Action impossible.");
+      btnEl.disabled = false;
+      return;
+    }
+    this.app.showToast(action === "CANCEL" ? "Échange annulé." : "Proposition refusée.");
+    await this.app.syncPlayerData();
+  },
+};
+
+/* ============================================================================
+   4. APPLICATION PRINCIPALE (AUTH, PACKS, CLASSEUR, HUD)
+   ============================================================================ */
+const App = {
+  user: null,
+  profile: null,
+  catalog: [],
+  inventory: [],
+  isBusy: false,
+  cooldownInterval: null,
+  toastTimer: null,
+  el: {},
+
+  cacheDOM() {
+    this.el = {
+      authScreen: document.getElementById("auth-screen"),
+      gameApp: document.getElementById("game-app"),
+      hudStats: document.querySelector(".hud-stats") || document.getElementById("hud-stats"),
+      loginBtn: document.getElementById("btn-discord-login"),
+      logoutBtn: document.getElementById("btn-logout"),
+
+      username: document.getElementById("ui-username"),
+      avatar: document.getElementById("ui-avatar"),
+      essences: document.getElementById("ui-essences"),
+      pity: document.getElementById("ui-pity"),
+      progress: document.getElementById("ui-progress"),
+      totalCards: document.getElementById("ui-total-cards"),
+
+      freeBtn: document.getElementById("btn-free-pack"),
+      freeTimer: document.getElementById("ui-free-timer"),
+      buyBtn: document.getElementById("btn-buy-pack"),
+      revealAllBtn: document.getElementById("btn-reveal-all"),
+      packStage:
+        document.getElementById("pack-stage") ||
+        document.getElementById("pack-results") ||
+        document.getElementById("pack-area"),
+
+      binderGrid:
+        document.getElementById("binder-grid") ||
+        document.getElementById("collection-grid"),
+      filterRarity: document.getElementById("filter-rarity"),
+      filterRole: document.getElementById("filter-role"),
+      filterSearch: document.getElementById("filter-search"),
+      disenchantAllBtn:
+        document.getElementById("btn-disenchant-all") ||
+        document.getElementById("btn-recycle-all"),
+
+      toast: document.getElementById("toast") || document.getElementById("ui-toast"),
+    };
+  },
+
+  bindEvents() {
+    // Connexion / Déconnexion Discord
+    this.el.loginBtn?.addEventListener("click", () => this.handleDiscordLogin());
+    this.el.logoutBtn?.addEventListener("click", () => this.handleLogout());
+
+    // Navigation entre les 4 onglets (Pack, Classeur, Équipes, Marché)
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          const isTarget = panel.id === `tab-${target}`;
+          panel.classList.toggle("active", isTarget);
+          panel.classList.toggle("hidden", !isTarget);
+        });
+
+        if (target === "binder") this.renderBinder();
+        if (target === "teams") Sprint2.renderTeams();
+        if (target === "market") {
+          Sprint2.loadMarket();
+          Sprint2.loadTrades();
+        }
+      });
+    });
+
+    // Ouverture de boosters
+    this.el.freeBtn?.addEventListener("click", () => this.handleOpenPack("FREE"));
+    this.el.buyBtn?.addEventListener("click", () => this.handleOpenPack("SHOP"));
+    this.el.revealAllBtn?.addEventListener("click", () => {
+      this.el.packStage?.querySelectorAll(".card-slot").forEach((slot) => slot.revealCard?.());
+    });
+
+    // Filtres et recyclage du classeur
+    this.el.filterRarity?.addEventListener("change", () => this.renderBinder());
+    this.el.filterRole?.addEventListener("change", () => this.renderBinder());
+    this.el.filterSearch?.addEventListener("input", () => this.renderBinder());
+    this.el.disenchantAllBtn?.addEventListener("click", () => this.handleDisenchantAll());
+  },
+
+  async init() {
+    this.cacheDOM();
+    this.bindEvents();
+    Sprint2.init(this);
+    this.startCooldownTicker();
+
+    try {
       const hashParams = new URLSearchParams(window.location.hash.substring(1));
+      const urlParams = new URLSearchParams(window.location.search);
       const authError =
         urlParams.get("error_description") || hashParams.get("error_description");
       if (authError) {
@@ -199,15 +762,27 @@
         console.error("[Auth Error]", authError);
       }
 
-      await this.loadCatalog();
+      // Récupération explicite du token Discord au retour OAuth2
+      const accessToken = hashParams.get("access_token");
+      const refreshToken = hashParams.get("refresh_token");
+      if (accessToken && refreshToken) {
+        const { error: sessionErr } = await sb.auth.setSession({
+          access_token: accessToken,
+          refresh_token: refreshToken,
+        });
+        if (sessionErr) {
+          console.error("[setSession Error]", sessionErr);
+          this.showToast(`Erreur session : ${sessionErr.message}`);
+        } else {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
+      }
 
       const handleSession = async (session) => {
         if (session?.user) {
           this.user = session.user;
           this.showGameScreen(true);
-          if (window.location.hash.includes("access_token")) {
-            window.history.replaceState(null, "", window.location.pathname);
-          }
+          if (this.catalog.length === 0) await this.loadCatalog();
           await this.syncPlayerData();
         } else {
           this.user = null;
@@ -217,363 +792,300 @@
         }
       };
 
-      // 1. Vérifie si tu es déjà connecté au chargement
-      const { data: { session } } = await sb.auth.getSession();
+      const {
+        data: { session },
+        error: getSessionErr,
+      } = await sb.auth.getSession();
+      if (getSessionErr) console.error("[getSession Error]", getSessionErr);
       await handleSession(session);
 
-      // 2. Écoute les connexions/déconnexions sans deadlock Supabase v2
+      // setTimeout évite le deadlock connu de Supabase JS v2 dans onAuthStateChange
       sb.auth.onAuthStateChange((_event, newSession) => {
         setTimeout(() => handleSession(newSession), 0);
       });
-    },
+    } catch (err) {
+      console.error("[Init Crash]", err);
+      this.showToast(`Erreur JS : ${err.message}`);
+    }
+  },
 
-    cacheDOM() {
-      this.el = {
-        authScreen: document.getElementById("auth-screen"),
-        gameApp: document.getElementById("game-app"),
-        hudUserArea: document.getElementById("hud-user-area"),
-        loginBtn: document.getElementById("btn-discord-login"),
-        logoutBtn: document.getElementById("btn-logout"),
-        avatar: document.getElementById("ui-avatar"),
-        username: document.getElementById("ui-username"),
-        essences: document.getElementById("ui-essences"),
-        pity: document.getElementById("ui-pity"),
-        progress: document.getElementById("ui-progress"),
-        totalCards: document.getElementById("ui-total-cards"),
-        freeBtn: document.getElementById("btn-free-pack"),
-        freeTimer: document.getElementById("ui-free-timer"),
-        buyBtn: document.getElementById("btn-buy-pack"),
-        packHint: document.getElementById("ui-pack-hint"),
-        packStage: document.getElementById("pack-stage"),
-        packActions: document.getElementById("pack-actions"),
-        revealAllBtn: document.getElementById("btn-reveal-all"),
-        binderGrid: document.getElementById("binder-grid"),
-        filterRarity: document.getElementById("filter-rarity"),
-        filterRole: document.getElementById("filter-role"),
-        recycleAllBtn: document.getElementById("btn-recycle-all"),
-        recyclePreview: document.getElementById("ui-recycle-preview"),
-        toast: document.getElementById("toast"),
-        tabBtns: document.querySelectorAll(".tab-btn"),
-        tabPanels: document.querySelectorAll(".tab-panel"),
-      };
-    },
+  showGameScreen(isLoggedIn) {
+    this.el.authScreen?.classList.toggle("hidden", isLoggedIn);
+    this.el.gameApp?.classList.toggle("hidden", !isLoggedIn);
+    if (this.el.hudStats) this.el.hudStats.classList.toggle("hidden", !isLoggedIn);
+  },
 
-    bindEvents() {
-      this.el.loginBtn.addEventListener("click", () => this.loginWithDiscord());
-      this.el.logoutBtn.addEventListener("click", () => this.logout());
+  async handleDiscordLogin() {
+    const redirectTo = window.location.origin + window.location.pathname;
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: "discord",
+      options: { redirectTo },
+    });
+    if (error) {
+      console.error("[Discord OAuth Error]", error);
+      this.showToast(`Connexion Discord impossible : ${error.message}`);
+    }
+  },
 
-      this.el.tabBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.dataset.tab;
-          this.el.tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
-          this.el.tabPanels.forEach((p) =>
-            p.classList.toggle("active", p.id === `tab-${target}`)
-          );
-          if (target === "binder") this.renderBinder();
-        });
-      });
+  async handleLogout() {
+    await sb.auth.signOut();
+    this.showToast("Déconnecté.");
+  },
 
-      this.el.freeBtn.addEventListener("click", () => this.handleOpenPack("FREE"));
-      this.el.buyBtn.addEventListener("click", () => this.handleOpenPack("SHOP"));
+  async loadCatalog() {
+    const { data, error } = await sb
+      .from("cards")
+      .select("*")
+      .order("card_number", { ascending: true });
 
-      this.el.revealAllBtn.addEventListener("click", () => {
-        this.el.packStage
-          .querySelectorAll(".card-slot:not(.is-flipped)")
-          .forEach((slot) => slot.click());
-      });
-
-      this.el.filterRarity.addEventListener("change", () => this.renderBinder());
-      this.el.filterRole.addEventListener("change", () => this.renderBinder());
-      this.el.recycleAllBtn.addEventListener("click", () => this.handleRecycleAll());
-    },
-
-    async loginWithDiscord() {
-      this.el.loginBtn.disabled = true;
-      const { error } = await sb.auth.signInWithOAuth({
-        provider: "discord",
-        options: {
-          redirectTo: window.location.origin + window.location.pathname,
-        },
-      });
-      if (error) {
-        this.el.loginBtn.disabled = false;
-        this.showToast(`Erreur Discord : ${error.message}`);
-      }
-    },
-
-    async logout() {
-      await sb.auth.signOut();
-      this.showToast("Déconnecté.");
-    },
-
-    showGameScreen(isLoggedIn) {
-      this.el.authScreen.classList.toggle("hidden", isLoggedIn);
-      this.el.gameApp.classList.toggle("hidden", !isLoggedIn);
-      this.el.hudUserArea.classList.toggle("hidden", !isLoggedIn);
-      if (!isLoggedIn) this.el.loginBtn.disabled = false;
-    },
-
-    async loadCatalog() {
-      const { data, error } = await sb.from("cards").select("*");
-      if (!error && data && data.length > 0) {
-        this.catalog = data;
-      } else {
-        // Fallback local si la table Supabase est inaccessible
+    if (!error && Array.isArray(data) && data.length > 0) {
+      this.catalog = data;
+    } else {
+      try {
         const res = await fetch("./cards.json", { cache: "no-store" });
         this.catalog = await res.json();
+      } catch (e) {
+        console.error("[Catalog Error]", error || e);
+        this.catalog = [];
       }
-    },
+    }
+  },
 
-    async syncPlayerData() {
-      if (!this.user) return;
+  async syncPlayerData() {
+    if (!this.user) return;
 
-      const [profileRes, cardsRes] = await Promise.all([
-        sb.from("profiles").select("*").eq("id", this.user.id).single(),
-        sb.from("user_cards").select("id, card_id, obtained_at").eq("user_id", this.user.id).limit(5000),
-      ]);
+    const [profileRes, cardsRes] = await Promise.all([
+      sb.from("profiles").select("*").eq("id", this.user.id).single(),
+      sb
+        .from("user_cards")
+        .select("id, card_id, obtained_at, is_locked")
+        .eq("user_id", this.user.id)
+        .limit(5000),
+    ]);
 
-      if (profileRes.error) {
-        this.showToast("Erreur de chargement du profil.");
-        return;
-      }
+    if (profileRes.error) {
+      console.error("[Profile Error]", profileRes.error);
+      this.showToast(`Erreur de chargement du profil (${profileRes.error.code || ""}).`);
+      return;
+    }
 
-      this.profile = profileRes.data;
-      this.inventory = cardsRes.data || [];
-      this.renderHUD();
-      this.renderBinder();
-    },
+    this.profile = profileRes.data;
+    this.inventory = cardsRes.data || [];
+    this.renderHUD();
+    this.renderBinder();
+    await Sprint2.refresh();
+  },
 
-    async handleOpenPack(mode) {
-      if (this.isBusy || !this.user) return;
-      this.isBusy = true;
+  renderHUD() {
+    if (!this.profile) return;
+
+    const uniqueCount = new Set(this.inventory.map((i) => i.card_id)).size;
+    const totalCatalog = this.catalog.length || 50;
+
+    if (this.el.username) this.el.username.textContent = this.profile.username || "Joueur";
+    if (this.el.avatar && this.profile.avatar_url) {
+      this.el.avatar.src = this.profile.avatar_url;
+      this.el.avatar.classList.remove("hidden");
+    }
+    if (this.el.essences) this.el.essences.textContent = this.profile.essences ?? 0;
+    if (this.el.pity) this.el.pity.textContent = `${this.profile.pity_counter ?? 0}/${CONFIG.PITY_THRESHOLD}`;
+    if (this.el.progress) this.el.progress.textContent = `${uniqueCount}/${totalCatalog}`;
+    if (this.el.totalCards) this.el.totalCards.textContent = this.inventory.length;
+
+    if (this.el.buyBtn && !this.isBusy) {
+      this.el.buyBtn.disabled = (this.profile.essences ?? 0) < CONFIG.SHOP_PACK_PRICE;
+    }
+
+    this.updateCooldownUI();
+  },
+
+  startCooldownTicker() {
+    if (this.cooldownInterval) clearInterval(this.cooldownInterval);
+    this.cooldownInterval = setInterval(() => this.updateCooldownUI(), 1000);
+  },
+
+  updateCooldownUI() {
+    if (!this.profile || !this.el.freeBtn || !this.el.freeTimer) return;
+
+    if (!this.profile.last_free_pack_at) {
+      this.el.freeTimer.textContent = "Prêt !";
+      if (!this.isBusy) this.el.freeBtn.disabled = false;
+      return;
+    }
+
+    const elapsedSec = (Date.now() - new Date(this.profile.last_free_pack_at).getTime()) / 1000;
+    const remaining = Math.ceil(CONFIG.FREE_COOLDOWN_SEC - elapsedSec);
+
+    if (remaining <= 0) {
+      this.el.freeTimer.textContent = "Prêt !";
+      if (!this.isBusy) this.el.freeBtn.disabled = false;
+    } else {
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      this.el.freeTimer.textContent = m > 0 ? `${m}m ${String(s).padStart(2, "0")}s` : `${s}s`;
       this.el.freeBtn.disabled = true;
-      this.el.buyBtn.disabled = true;
+    }
+  },
 
-      // Appel sécurisé au moteur RNG PostgreSQL
-      const { data, error } = await sb.rpc("open_pack", { p_mode: mode });
-      this.isBusy = false;
+  async handleOpenPack(mode) {
+    if (this.isBusy || !this.user) return;
+    this.isBusy = true;
+    if (this.el.freeBtn) this.el.freeBtn.disabled = true;
+    if (this.el.buyBtn) this.el.buyBtn.disabled = true;
 
-      if (error || !data?.ok) {
-        this.showToast(data?.error || error?.message || "Erreur lors de l'ouverture.");
-        this.renderHUD();
-        return;
-      }
+    const { data, error } = await sb.rpc("open_pack", { p_mode: mode });
+    this.isBusy = false;
 
+    if (error || !data?.ok) {
+      this.showToast(data?.error || error?.message || "Erreur lors de l'ouverture.");
+      this.renderHUD();
+      return;
+    }
+
+    // Mise à jour immédiate du HUD
+    if (this.profile) {
       this.profile.essences = data.essences;
       this.profile.pity_counter = data.pity_counter;
       this.profile.last_free_pack_at = data.last_free_pack_at;
+    }
 
-      for (const item of data.results) {
-        this.inventory.push({ card_id: item.card.id });
-      }
-
-      this.renderHUD();
-      this.renderPackCards(data.results, data.pityTriggered);
-    },
-
-    renderPackCards(results, pityTriggered) {
+    // Affichage des 3 cartes tirées
+    if (this.el.packStage) {
       this.el.packStage.innerHTML = "";
-      this.el.packActions.classList.remove("hidden");
-      this.el.packHint.textContent = pityTriggered
-        ? "PITY ACTIVÉ ! Une carte Légendaire ou Mythique t'attend !"
-        : "Clique sur chaque carte pour la retourner !";
+      (data.results || []).forEach((item) => {
+        const cardEl = CardRenderer.createPackCard(item.card, item.isNew);
+        this.el.packStage.appendChild(cardEl);
+      });
+      CardJuice.bindTilt(this.el.packStage);
+    }
 
-      results.forEach(({ card, isNew }, idx) => {
-        const slot = document.createElement("div");
-        slot.className = "card-slot";
-        slot.dataset.rarity = card.rarity;
+    if (data.pityTriggered) {
+      this.showToast("🔥 PITY DÉCLENCHÉ ! Légendaire ou Mythique garantie !");
+    }
 
-        const flipper = document.createElement("div");
-        flipper.className = "card-flipper";
+    await this.syncPlayerData();
+  },
 
-        const back = document.createElement("div");
-        back.className = "card-face card-back";
-        back.innerHTML = `
-          <div class="card-back-emblem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5l-8-3z"/>
-              <path d="M12 7v10M8.5 10.5L12 7l3.5 3.5"/>
-            </svg>
+  renderBinder() {
+    const grid = this.el.binderGrid;
+    if (!grid || !this.catalog.length) return;
+
+    const rarityFilter = this.el.filterRarity?.value || "ALL";
+    const roleFilter = this.el.filterRole?.value || "ALL";
+    const searchQuery = (this.el.filterSearch?.value || "").trim().toLowerCase();
+
+    // Comptage par carte (total + verrouillées)
+    const statsByCard = {};
+    for (const item of this.inventory) {
+      if (!statsByCard[item.card_id]) {
+        statsByCard[item.card_id] = { total: 0, locked: 0, unlocked: 0 };
+      }
+      statsByCard[item.card_id].total += 1;
+      if (item.is_locked) statsByCard[item.card_id].locked += 1;
+      else statsByCard[item.card_id].unlocked += 1;
+    }
+
+    const filtered = this.catalog
+      .filter((c) => {
+        if (rarityFilter !== "ALL" && c.rarity !== rarityFilter) return false;
+        if (roleFilter !== "ALL" && c.role !== roleFilter) return false;
+        if (searchQuery && !`${c.player_name} ${c.team} ${c.role}`.toLowerCase().includes(searchQuery)) return false;
+        return true;
+      })
+      .sort((a, b) => {
+        const ownedA = statsByCard[a.id]?.total ? 1 : 0;
+        const ownedB = statsByCard[b.id]?.total ? 1 : 0;
+        if (ownedB !== ownedA) return ownedB - ownedA;
+        return (RARITY_RANK[b.rarity] || 0) - (RARITY_RANK[a.rarity] || 0) || b.ovr - a.ovr;
+      });
+
+    grid.innerHTML = filtered
+      .map((card) => {
+        const info = statsByCard[card.id];
+        if (!info) {
+          return `
+            <div class="card-silhouette binder-missing" title="Carte non obtenue">
+              <div class="silhouette-avatar">${escapeHTML(card.role)}</div>
+              <div class="silhouette-name">${escapeHTML(card.player_name)}</div>
+              <small>${escapeHTML(card.team)} • ${escapeHTML(card.rarity)}</small>
+              <small>#${escapeHTML(card.card_number)}</small>
+            </div>
+          `;
+        }
+
+        // Doublons libres recyclables (on conserve toujours au moins 1 exemplaire)
+        const recyclable = Math.min(info.unlocked, info.total - 1);
+        const gain = CONFIG.DISENCHANT_VALUES[card.rarity] || 0;
+
+        return `
+          <div class="binder-item">
+            <div class="tcg-card holo-card rarity-${card.rarity}">
+              ${CardRenderer.renderCardInner(card, { count: info.total, lockedCount: info.locked })}
+            </div>
+            ${
+              recyclable > 0
+                ? `<button class="btn btn-secondary btn-recycle-one" data-card-id="${card.id}">
+                     Recycler 1 doublon (+${gain} Ess.)
+                   </button>`
+                : ""
+            }
           </div>
-          <span class="card-back-label">Slot ${idx + 1} • Cliquer</span>
         `;
+      })
+      .join("");
 
-        const frontWrapper = document.createElement("div");
-        frontWrapper.className = "card-face card-front-wrapper";
-        frontWrapper.appendChild(CardRenderer.createCardElement(card));
+    grid.querySelectorAll(".btn-recycle-one").forEach((btn) => {
+      btn.addEventListener("click", () => this.handleDisenchantOne(btn.dataset.cardId, btn));
+    });
 
-        flipper.appendChild(back);
-        flipper.appendChild(frontWrapper);
-        slot.appendChild(flipper);
+    CardJuice.bindTilt(grid);
+  },
 
-        slot.addEventListener("click", () => {
-          if (slot.classList.contains("is-flipped")) return;
-          slot.classList.add("is-flipped");
+  async handleDisenchantOne(cardId, btnEl) {
+    if (btnEl) btnEl.disabled = true;
+    const { data, error } = await sb.rpc("disenchant_one_duplicate", { p_card_id: cardId });
+    if (error || !data?.ok) {
+      this.showToast(data?.error || error?.message || "Recyclage impossible.");
+      if (btnEl) btnEl.disabled = false;
+      return;
+    }
+    this.showToast(`Doublon recyclé : +${data.gain} Essences !`);
+    await this.syncPlayerData();
+  },
 
-          const badge = document.createElement("span");
-          badge.className = `card-pull-badge ${isNew ? "badge-new" : "badge-dup"}`;
-          badge.textContent = isNew ? "Nouveau !" : "Doublon";
-          slot.appendChild(badge);
+  async handleDisenchantAll() {
+    if (this.el.disenchantAllBtn) this.el.disenchantAllBtn.disabled = true;
+    const { data, error } = await sb.rpc("disenchant_all_duplicates");
+    if (this.el.disenchantAllBtn) this.el.disenchantAllBtn.disabled = false;
 
-          if (card.rarity === "LEGENDARY" || card.rarity === "MYTHIC") {
-            slot.classList.add("hit-shake");
-            CardRenderer.spawnHitParticles(slot, card.rarity);
-            this.showToast(
-              `${CONFIG.RARITY_LABELS[card.rarity].toUpperCase()} ! ${card.player_name} (${card.team})`
-            );
-          }
+    if (error || !data?.ok) {
+      return this.showToast(data?.error || error?.message || "Aucun doublon libre à recycler.");
+    }
+    this.showToast(`${data.recycledCount} doublon(s) recyclé(s) : +${data.totalGain} Essences !`);
+    await this.syncPlayerData();
+  },
 
-          const remaining = this.el.packStage.querySelectorAll(".card-slot:not(.is-flipped)");
-          if (remaining.length === 0) {
-            this.el.packActions.classList.add("hidden");
-          }
-        });
+  showToast(message) {
+    let toast = this.el.toast;
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "toast";
+      toast.style.cssText =
+        "position:fixed;bottom:20px;right:20px;z-index:9999;background:#0f172a;color:#f8fafc;border:1px solid rgba(56,189,248,.45);padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-weight:600;transition:opacity .25s ease;";
+      document.body.appendChild(toast);
+      this.el.toast = toast;
+    }
+    toast.textContent = message;
+    toast.classList.remove("hidden");
+    toast.classList.add("show");
+    toast.style.opacity = "1";
 
-        this.el.packStage.appendChild(slot);
-      });
-    },
+    clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+      toast.style.opacity = "0";
+    }, 3500);
+  },
+};
 
-    getFreePackCooldownRemaining() {
-      if (!this.profile?.last_free_pack_at) return 0;
-      const lastMs = new Date(this.profile.last_free_pack_at).getTime();
-      const elapsedSec = (Date.now() - lastMs) / 1000;
-      return Math.max(0, Math.ceil(CONFIG.FREE_PACK_COOLDOWN_SECONDS - elapsedSec));
-    },
-
-    renderHUD() {
-      if (!this.profile) return;
-
-      this.el.username.textContent = this.profile.username || "Joueur";
-      if (this.profile.avatar_url) {
-        this.el.avatar.src = this.profile.avatar_url;
-        this.el.avatar.classList.remove("hidden");
-      }
-
-      const uniqueOwned = new Set(this.inventory.map((i) => i.card_id)).size;
-      this.el.essences.textContent = this.profile.essences;
-      this.el.pity.textContent = `${this.profile.pity_counter}/${CONFIG.PITY_THRESHOLD}`;
-      this.el.progress.textContent = `${uniqueOwned}/${this.catalog.length}`;
-      this.el.totalCards.textContent = this.inventory.length;
-      this.el.buyBtn.disabled = this.isBusy || this.profile.essences < CONFIG.PACK_SHOP_PRICE;
-      this.updateFreePackButton();
-    },
-
-    updateFreePackButton() {
-      if (!this.profile) return;
-      const rem = this.getFreePackCooldownRemaining();
-      if (rem <= 0) {
-        this.el.freeBtn.disabled = this.isBusy;
-        this.el.freeTimer.textContent = "Prêt !";
-      } else {
-        this.el.freeBtn.disabled = true;
-        const mins = Math.floor(rem / 60);
-        const secs = String(rem % 60).padStart(2, "0");
-        this.el.freeTimer.textContent = mins > 0 ? `${mins}m ${secs}s` : `${rem}s`;
-      }
-    },
-
-    startCooldownTicker() {
-      setInterval(() => this.updateFreePackButton(), 1000);
-    },
-
-    renderBinder() {
-      const rarityFilter = this.el.filterRarity.value;
-      const roleFilter = this.el.filterRole.value;
-
-      const counts = {};
-      for (const item of this.inventory) {
-        counts[item.card_id] = (counts[item.card_id] || 0) + 1;
-      }
-
-      let totalRecycleValue = 0;
-      for (const card of this.catalog) {
-        const qty = counts[card.id] || 0;
-        if (qty > 1) {
-          totalRecycleValue += (qty - 1) * (CONFIG.DISENCHANT_VALUES[card.rarity] || 0);
-        }
-      }
-      this.el.recyclePreview.textContent = totalRecycleValue;
-      this.el.recycleAllBtn.disabled = totalRecycleValue === 0;
-
-      const filtered = this.catalog
-        .filter((c) => rarityFilter === "ALL" || c.rarity === rarityFilter)
-        .filter((c) => roleFilter === "ALL" || c.role === roleFilter)
-        .sort(
-          (a, b) =>
-            CONFIG.RARITY_ORDER[b.rarity] - CONFIG.RARITY_ORDER[a.rarity] || b.ovr - a.ovr
-        );
-
-      this.el.binderGrid.innerHTML = "";
-
-      filtered.forEach((card) => {
-        const qty = counts[card.id] || 0;
-        const wrapper = document.createElement("div");
-        wrapper.className = `binder-item ${qty === 0 ? "is-missing" : ""}`;
-
-        const cardContainer = document.createElement("div");
-        cardContainer.style.width = "var(--card-w)";
-        cardContainer.style.height = "var(--card-h)";
-        cardContainer.style.perspective = "1000px";
-        cardContainer.appendChild(CardRenderer.createCardElement(card));
-
-        const bar = document.createElement("div");
-        bar.className = "binder-item-bar";
-
-        const qtySpan = document.createElement("span");
-        qtySpan.className = "qty-tag";
-        qtySpan.textContent = qty === 0 ? "Manquante" : `Possédée ×${qty}`;
-        bar.appendChild(qtySpan);
-
-        if (qty > 1) {
-          const val = CONFIG.DISENCHANT_VALUES[card.rarity];
-          const btn = document.createElement("button");
-          btn.className = "btn-recycle-one";
-          btn.textContent = `Recycler (+${val} Ess.)`;
-          btn.addEventListener("click", () => this.handleRecycleOne(card));
-          bar.appendChild(btn);
-        }
-
-        wrapper.appendChild(cardContainer);
-        wrapper.appendChild(bar);
-        this.el.binderGrid.appendChild(wrapper);
-      });
-    },
-
-    async handleRecycleOne(card) {
-      if (this.isBusy) return;
-      this.isBusy = true;
-      const { data, error } = await sb.rpc("disenchant_one_duplicate", { p_card_id: card.id });
-      this.isBusy = false;
-
-      if (error || !data?.ok) {
-        return this.showToast(data?.error || error?.message || "Erreur de recyclage.");
-      }
-
-      await this.syncPlayerData();
-      this.showToast(`Doublon ${card.player_name} recyclé (+${data.gain} Essences)`);
-    },
-
-    async handleRecycleAll() {
-      if (this.isBusy) return;
-      this.isBusy = true;
-      const { data, error } = await sb.rpc("disenchant_all_duplicates");
-      this.isBusy = false;
-
-      if (error || !data?.ok) {
-        return this.showToast(data?.error || error?.message || "Erreur de recyclage.");
-      }
-
-      await this.syncPlayerData();
-      this.showToast(`${data.recycledCount} doublon(s) recyclé(s) (+${data.totalGain} Essences)`);
-    },
-
-    showToast(message) {
-      this.el.toast.textContent = message;
-      this.el.toast.classList.remove("hidden");
-      clearTimeout(this.toastTimer);
-      this.toastTimer = setTimeout(() => this.el.toast.classList.add("hidden"), 2800);
-    },
-  };
-
-  document.addEventListener("DOMContentLoaded", () => App.init());
-})();
+document.addEventListener("DOMContentLoaded", () => App.init());

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LoL Pro TCG — Set 1 LEC</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <!-- Barre d'état du joueur -->
@@ -61,6 +61,8 @@
       <button class="tab-btn" data-tab="binder" role="tab" aria-selected="false">
         Classeur (<span id="ui-total-cards">0</span>)
       </button>
+      <button class="tab-btn" data-tab="teams" role="tab">🏆 Équipes LEC</button>
+      <button class="tab-btn" data-tab="market" role="tab">⚖️ Marché &amp; Trades</button>
     </nav>
 
     <main class="container">
@@ -127,6 +129,105 @@
 
         <div id="binder-grid" class="binder-grid"></div>
       </section>
+      <!-- ONGLET 3 : ALBUM COLLECTOR PAR ÉQUIPES LEC -->
+      <section id="tab-teams" class="tab-panel hidden" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2>Album des Écuries LEC 2026</h2>
+            <p class="muted">Complète les 5 postes d'une équipe (TOP, JGL, MID, ADC, SUP) pour débloquer <strong>+300 Essences</strong> et le badge Collector.</p>
+          </div>
+          <div class="team-summary-pill">
+            <span id="ui-teams-completed">0/10</span> Équipes complétées
+          </div>
+        </div>
+        <div id="teams-grid" class="teams-grid"></div>
+      </section>
+
+      <!-- ONGLET 4 : MARKETPLACE & ÉCHANGES DIRECTS P2P -->
+      <section id="tab-market" class="tab-panel hidden" role="tabpanel">
+        <div class="market-subtabs">
+          <button class="subtab-btn active" data-market-view="buy">Hôtel des Ventes</button>
+          <button class="subtab-btn" data-market-view="sell">Vendre une carte</button>
+          <button class="subtab-btn" data-market-view="trades">
+            Échanges directs <span id="ui-trades-badge" class="badge-count hidden">0</span>
+          </button>
+        </div>
+
+        <!-- Sous-vue 1 : Parcourir et acheter -->
+        <div id="market-view-buy" class="market-view">
+          <div class="market-toolbar">
+            <input type="search" id="market-search" placeholder="Filtrer par joueur ou équipe (ex: Caps, KC)..." />
+            <select id="market-rarity-filter">
+              <option value="ALL">Toutes raretés</option>
+              <option value="MYTHIC">Mythique</option>
+              <option value="LEGENDARY">Légendaire</option>
+              <option value="EPIC">Épique</option>
+              <option value="RARE">Rare</option>
+              <option value="COMMON">Commune</option>
+            </select>
+            <button id="btn-refresh-market" class="btn btn-secondary">↻ Actualiser</button>
+          </div>
+          <div id="market-listings-grid" class="market-grid"></div>
+        </div>
+
+        <!-- Sous-vue 2 : Mettre une carte en vente -->
+        <div id="market-view-sell" class="market-view hidden">
+          <form id="form-list-card" class="panel-card">
+            <h3>Mettre une carte en vente</h3>
+            <div class="form-grid">
+              <label>
+                Carte disponible (non verrouillée)
+                <select id="sell-card-select" required></select>
+              </label>
+              <label>
+                Prix demandé (5 à 50 000 Essences)
+                <input type="number" id="sell-price-input" min="5" max="50000" value="50" required />
+              </label>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="sell-protect-last" checked />
+              <span>Empêcher de vendre mon dernier exemplaire de cette carte</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Publier sur l'Hôtel des Ventes</button>
+          </form>
+
+          <h3 class="subsection-title">Mes offres actives</h3>
+          <div id="my-listings-grid" class="market-grid"></div>
+        </div>
+
+        <!-- Sous-vue 3 : Échanges directs 1 pour 1 -->
+        <div id="market-view-trades" class="market-view hidden">
+          <form id="form-create-trade" class="panel-card">
+            <h3>Proposer un échange 1 pour 1</h3>
+            <div class="form-grid">
+              <label>
+                Joueur destinataire
+                <select id="trade-partner-select" required></select>
+              </label>
+              <label>
+                Ta carte offerte (verrouillée jusqu'à réponse)
+                <select id="trade-my-card-select" required></select>
+              </label>
+              <label>
+                Carte demandée en retour
+                <select id="trade-wanted-card-select" required></select>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Envoyer la proposition d'échange</button>
+          </form>
+
+          <div class="trades-columns">
+            <div>
+              <h3 class="subsection-title">Propositions reçues</h3>
+              <div id="trades-incoming-list" class="trades-list"></div>
+            </div>
+            <div>
+              <h3 class="subsection-title">Propositions envoyées</h3>
+              <div id="trades-outgoing-list" class="trades-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -135,6 +236,6 @@
 
   <!-- SDK Supabase v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
