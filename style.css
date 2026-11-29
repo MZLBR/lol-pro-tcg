@@ -1,0 +1,876 @@
+/* ==========================================================================
+   1. VARIABLES & RESET (MOBILE-FIRST)
+   ========================================================================== */
+:root {
+  --bg-dark: #090c14;
+  --bg-panel: #121826;
+  --bg-elevated: #1b2438;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Couleurs de rareté */
+  --c-common: #8b9bb4;
+  --c-rare: #3b82f6;
+  --c-epic: #a855f7;
+  --c-legendary: #f59e0b;
+  --c-mythic: #ff1e56;
+  --c-mythic-alt: #ff7b00;
+
+  --card-w: 250px;
+  --card-h: 365px;
+  --radius-card: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top, #151e34 0%, var(--bg-dark) 65%);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. HUD & NAVIGATION
+   ========================================================================== */
+.hud {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(9, 12, 20, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-tag {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.06em;
+}
+
+.hud-brand h1 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.hud-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.stat-essence {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.stat-pity {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.pill-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 480px;
+  margin: 14px auto 0;
+  padding: 4px;
+  background: var(--bg-panel);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tab-btn.active {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* ==========================================================================
+   3. BOUTONS & ZONE BOOSTER
+   ========================================================================== */
+.pack-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto 12px;
+}
+
+.btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-title {
+  font-size: 0.9rem;
+}
+
+.btn-sub {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-main);
+  border-color: var(--border-subtle);
+  padding: 10px 22px;
+}
+
+.btn-danger-outline {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+  padding: 9px 14px;
+  font-size: 0.8rem;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.pack-hint {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+
+.pack-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 390px;
+  padding: 10px 0 20px;
+}
+
+.pack-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* Visuel du booster scellé avant ouverture */
+.booster-foil {
+  width: 230px;
+  height: 340px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 50%, #1d1b4b 100%);
+  border: 2px solid rgba(99, 102, 241, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(59, 130, 246, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 20px;
+}
+
+.foil-set {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.foil-title {
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  background: linear-gradient(to right, #fff, #93c5fd, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.foil-info {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+}
+
+/* ==========================================================================
+   4. COMPOSANT CARTE 3D (FLIP + TILT + HOLO)
+   ========================================================================== */
+.card-slot {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-slot.is-flipped .card-flipper {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* --- DOS DE CARTE OPAQUE + EMBLEME --- */
+.card-back {
+  background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0b101d 70%, #05070e 100%);
+  border: 2px solid #334155;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  transform: rotateY(0deg) translateZ(2px);
+  z-index: 2;
+}
+
+.card-back-emblem {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 2px solid rgba(148, 163, 184, 0.35);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.2), rgba(15, 23, 42, 0.95));
+  color: #93c5fd;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.card-back-emblem svg {
+  width: 46px;
+  height: 46px;
+}   
+
+.card-back-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+/* --- FACE AVANT (MASQUÉE TANT QUE NON RETOURNÉE) --- */
+.card-front-wrapper {
+  transform: rotateY(180deg);
+  overflow: visible;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Empêche la face avant de transparaître en miroir avant le clic */
+.card-slot:not(.is-flipped) .tcg-card {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-slot.is-flipped .tcg-card {
+  opacity: 1;
+  transition: opacity 0.15s ease 0.16s, transform 0.12s ease-out;
+}
+
+.tcg-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --rarity-color: var(--c-common);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-card);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(160deg, #1a2234 0%, #0d121f 100%);
+  border: 2px solid var(--rarity-color);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 18px color-mix(in srgb, var(--rarity-color) 35%, transparent);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.12s ease-out;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Reflet holographique dynamique (RARE+) */
+.tcg-card .holo-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  transition: opacity 0.2s ease;
+  z-index: 5;
+}
+
+.tcg-card.has-holo:hover .holo-glare,
+.tcg-card.has-holo.is-tilting .holo-glare {
+  opacity: 0.9;
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.85) 0%,
+    color-mix(in srgb, var(--rarity-color) 65%, transparent) 30%,
+    transparent 70%
+  );
+}
+
+/* --- VARIANTES PAR RARETÉ --- */
+.rarity-COMMON {
+  --rarity-color: var(--c-common);
+}
+
+.rarity-RARE {
+  --rarity-color: var(--c-rare);
+  background: linear-gradient(160deg, #162544 0%, #0b1224 100%);
+}
+
+.rarity-EPIC {
+  --rarity-color: var(--c-epic);
+  background: linear-gradient(160deg, #271745 0%, #0e0b1f 100%);
+}
+
+.rarity-LEGENDARY {
+  --rarity-color: var(--c-legendary);
+  background: linear-gradient(160deg, #3a260a 0%, #14100a 100%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 28px rgba(245, 158, 11, 0.45);
+}
+
+.rarity-MYTHIC {
+  --rarity-color: var(--c-mythic);
+  background: radial-gradient(circle at 20% 0%, #4b0d25 0%, #16091c 55%, #090612 100%);
+  border: 2px solid #ff1e56;
+  box-shadow: 0 0 34px rgba(255, 30, 86, 0.65), inset 0 0 24px rgba(255, 123, 0, 0.25);
+  animation: mythicGlow 3s ease-in-out infinite alternate;
+}
+
+/* --- CONTENU INTERNE DE LA CARTE --- */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.card-ovr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--rarity-color);
+  border-radius: 10px;
+  padding: 5px 8px;
+}
+
+.card-ovr {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.card-role {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--rarity-color);
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+.card-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.team-crest {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.rarity-pill {
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--rarity-color) 22%, #000);
+  color: var(--rarity-color);
+  border: 1px solid color-mix(in srgb, var(--rarity-color) 50%, transparent);
+}
+
+/* Zone Portrait + Fallback SVG */
+.card-portrait {
+  position: relative;
+  height: 122px;
+  margin: 6px 0;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--rarity-color) 28%, #111827), #090d16);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.card-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.role-fallback-svg {
+  width: 64px;
+  height: 64px;
+  color: var(--rarity-color);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--rarity-color) 50%, transparent));
+}
+
+.card-name-bar {
+  text-align: center;
+  z-index: 2;
+  margin-bottom: 6px;
+}
+
+.card-player-name {
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Barres des 5 statistiques */
+.card-stats {
+  display: grid;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.38);
+  border-radius: 8px;
+  padding: 7px 8px;
+  z-index: 2;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 22px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.66rem;
+}
+
+.stat-name {
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.stat-track {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--rarity-color);
+}
+
+.stat-val {
+  text-align: right;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* Badge "NOUVEAU" / "DOUBLON" */
+.card-pull-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.badge-new {
+  background: #10b981;
+  color: #022c22;
+}
+
+.badge-dup {
+  background: #475569;
+  color: #f8fafc;
+}
+
+/* ==========================================================================
+   5. ANIMATIONS "JUICE" (LÉGENDAIRE / MYTHIQUE)
+   ========================================================================== */
+.card-slot.hit-shake {
+  animation: hitShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.burst-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 30;
+  animation: particleFly 0.85s ease-out forwards;
+}
+
+@keyframes particleFly {
+  0% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes hitShake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
+  40%, 60% { transform: translate3d(5px, 0, 0); }
+}
+
+@keyframes mythicGlow {
+  from { box-shadow: 0 0 26px rgba(255, 30, 86, 0.55), inset 0 0 18px rgba(255, 123, 0, 0.2); }
+  to { box-shadow: 0 0 42px rgba(255, 123, 0, 0.75), inset 0 0 28px rgba(255, 30, 86, 0.35); }
+}
+
+@keyframes pulseBackMythic {
+  from { box-shadow: 0 0 18px rgba(255, 30, 86, 0.4); }
+  to { box-shadow: 0 0 38px rgba(255, 30, 86, 0.85); }
+}
+
+/* ==========================================================================
+   6. CLASSEUR (INVENTAIRE) & TOAST
+   ========================================================================== */
+.binder-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filter-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+select {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.binder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  justify-items: center;
+}
+
+.binder-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.binder-item.is-missing .tcg-card {
+  filter: grayscale(1) brightness(0.45);
+  opacity: 0.65;
+}
+
+.binder-item-bar {
+  width: var(--card-w);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  padding: 0 4px;
+}
+
+.qty-tag {
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.btn-recycle-one {
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-recycle-one:hover {
+  background: rgba(56, 189, 248, 0.25);
+}
+
+.binder-footer {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: #1e293b;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   7. ADAPTATION DESKTOP (>= 820px)
+   ========================================================================== */
+@media (min-width: 820px) {
+  .pack-stage {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .binder-toolbar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .filter-group {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   CORRECTIF DOS DE CARTE & FLIP 3D (Surcharge prioritaire)
+   ========================================================================== */
+.card-slot .card-flipper {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dos de carte : visible uniquement avant le clic */
+.card-slot .card-back {
+  background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0b101d 70%, #05070e 100%) !important;
+  border: 2px solid #334155;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 3;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.05s linear 0.17s, visibility 0s linear 0.22s;
+}
+
+.card-slot.is-flipped .card-back {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Emblème centré au dos */
+.card-back-emblem {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 2px solid rgba(148, 163, 184, 0.35);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.22), rgba(15, 23, 42, 0.95));
+  color: #93c5fd;
+  box-shadow: 0 0 22px rgba(59, 130, 246, 0.25);
+}
+
+.card-back-emblem svg {
+  width: 46px;
+  height: 46px;
+  display: block;
+}
+
+/* Face avant : totalement invisible tant que la carte n'est pas retournée */
+.card-slot .card-front-wrapper {
+  transform: rotateY(180deg);
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.05s linear 0.17s, visibility 0s linear 0.17s;
+}
+
+.card-slot.is-flipped .card-front-wrapper {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.card-slot.is-flipped .tcg-card {
+  opacity: 1;
+}

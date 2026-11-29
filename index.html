@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoL Pro TCG — Set 1 LEC (Sprint 1)</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <!-- Barre d'état du joueur (Fixe en haut) -->
+  <header class="hud">
+    <div class="hud-brand">
+      <span class="brand-tag">LEC S1</span>
+      <h1>LoL Pro TCG</h1>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat-pill stat-essence" title="Essences disponibles">
+        <span class="pill-icon">◆</span>
+        <span id="ui-essences">0</span>
+        <span class="pill-label">Ess.</span>
+      </div>
+      <div class="stat-pill stat-pity" title="Compteur Pity (Garanti Légendaire/Mythique à 20)">
+        <span class="pill-label">Pity</span>
+        <span id="ui-pity">0/20</span>
+      </div>
+      <div class="stat-pill stat-progress" title="Cartes uniques possédées">
+        <span id="ui-progress">0/10</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Mobile-First -->
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="pack" role="tab" aria-selected="true">
+      Booster
+    </button>
+    <button class="tab-btn" data-tab="binder" role="tab" aria-selected="false">
+      Classeur (<span id="ui-total-cards">0</span>)
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- SECTION 1 : OUVERTURE DE BOOSTER -->
+    <section id="tab-pack" class="tab-panel active">
+      <div class="pack-controls">
+        <button id="btn-free-pack" class="btn btn-primary">
+          <span class="btn-title">Ouvrir Booster Gratuit</span>
+          <span id="ui-free-timer" class="btn-sub">Prêt !</span>
+        </button>
+
+        <button id="btn-buy-pack" class="btn btn-secondary">
+          <span class="btn-title">Acheter Booster</span>
+          <span class="btn-sub">100 Essences</span>
+        </button>
+      </div>
+
+      <p id="ui-pack-hint" class="pack-hint">
+        Ouvre un booster de 3 cartes (Slot 3 : Rare minimum garanti).
+      </p>
+
+      <!-- Zone des 3 cartes -->
+      <div id="pack-stage" class="pack-stage" aria-live="polite">
+        <div class="pack-placeholder">
+          <div class="booster-foil">
+            <span class="foil-set">SET 1 • WINTER 2026</span>
+            <strong class="foil-title">LEC PRO PACK</strong>
+            <span class="foil-info">3 CARTES • 1 HIT GARANTI</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="pack-actions" class="pack-actions hidden">
+        <button id="btn-reveal-all" class="btn btn-ghost">Tout révéler</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : INVENTAIRE / CLASSEUR -->
+    <section id="tab-binder" class="tab-panel">
+      <div class="binder-toolbar">
+        <div class="filter-group">
+          <select id="filter-rarity" aria-label="Filtrer par rareté">
+            <option value="ALL">Toutes raretés</option>
+            <option value="MYTHIC">Mythique</option>
+            <option value="LEGENDARY">Légendaire</option>
+            <option value="EPIC">Épique</option>
+            <option value="RARE">Rare</option>
+            <option value="COMMON">Commune</option>
+          </select>
+
+          <select id="filter-role" aria-label="Filtrer par rôle">
+            <option value="ALL">Tous rôles</option>
+            <option value="TOP">TOP</option>
+            <option value="JGL">JGL</option>
+            <option value="MID">MID</option>
+            <option value="ADC">ADC</option>
+            <option value="SUP">SUP</option>
+          </select>
+        </div>
+
+        <button id="btn-recycle-all" class="btn btn-danger-outline" disabled>
+          Recycler doublons (+<span id="ui-recycle-preview">0</span> Ess.)
+        </button>
+      </div>
+
+      <div id="binder-grid" class="binder-grid"></div>
+
+      <div class="binder-footer">
+        <button id="btn-reset-save" class="btn-link">
+          Réinitialiser la sauvegarde locale
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast de notification -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
