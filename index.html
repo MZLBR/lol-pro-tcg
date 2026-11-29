@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LoL Pro TCG — Set 1 LEC (Sprint 1)</title>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <title>LoL Pro TCG — Set 1 LEC</title>
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
-  <!-- Barre d'état du joueur (Fixe en haut) -->
+  <!-- Barre d'état du joueur -->
   <header class="hud">
     <div class="hud-brand">
       <span class="brand-tag">LEC S1</span>
       <h1>LoL Pro TCG</h1>
     </div>
 
-    <div class="hud-stats">
+    <div id="hud-user-area" class="hud-stats hidden">
+      <div class="stat-pill user-pill" title="Compte Discord connecté">
+        <img id="ui-avatar" class="user-avatar hidden" alt="" />
+        <span id="ui-username">Joueur</span>
+      </div>
       <div class="stat-pill stat-essence" title="Essences disponibles">
         <span class="pill-icon">◆</span>
         <span id="ui-essences">0</span>
@@ -25,97 +29,112 @@
         <span id="ui-pity">0/20</span>
       </div>
       <div class="stat-pill stat-progress" title="Cartes uniques possédées">
-        <span id="ui-progress">0/10</span>
+        <span id="ui-progress">0/50</span>
       </div>
+      <button id="btn-logout" class="btn-logout" title="Se déconnecter">Quitter</button>
     </div>
   </header>
 
-  <!-- Navigation Mobile-First -->
-  <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="pack" role="tab" aria-selected="true">
-      Booster
-    </button>
-    <button class="tab-btn" data-tab="binder" role="tab" aria-selected="false">
-      Classeur (<span id="ui-total-cards">0</span>)
-    </button>
-  </nav>
-
-  <main class="container">
-    <!-- SECTION 1 : OUVERTURE DE BOOSTER -->
-    <section id="tab-pack" class="tab-panel active">
-      <div class="pack-controls">
-        <button id="btn-free-pack" class="btn btn-primary">
-          <span class="btn-title">Ouvrir Booster Gratuit</span>
-          <span id="ui-free-timer" class="btn-sub">Prêt !</span>
-        </button>
-
-        <button id="btn-buy-pack" class="btn btn-secondary">
-          <span class="btn-title">Acheter Booster</span>
-          <span class="btn-sub">100 Essences</span>
-        </button>
-      </div>
-
-      <p id="ui-pack-hint" class="pack-hint">
-        Ouvre un booster de 3 cartes (Slot 3 : Rare minimum garanti).
+  <!-- ÉCRAN DE CONNEXION DISCORD (Affiché si déconnecté) -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <span class="foil-set">SET 1 • LEC 2026</span>
+      <h2>LoL Pro TCG</h2>
+      <p>
+        Collectionne les 50 joueurs pros du LEC, ouvre tes boosters gratuits et complète ton classeur entre potes.
       </p>
+      <button id="btn-discord-login" class="btn btn-discord">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+        </svg>
+        <span>Se connecter avec Discord</span>
+      </button>
+    </div>
+  </section>
 
-      <!-- Zone des 3 cartes -->
-      <div id="pack-stage" class="pack-stage" aria-live="polite">
-        <div class="pack-placeholder">
-          <div class="booster-foil">
-            <span class="foil-set">SET 1 • WINTER 2026</span>
-            <strong class="foil-title">LEC PRO PACK</strong>
-            <span class="foil-info">3 CARTES • 1 HIT GARANTI</span>
+  <!-- APPLICATION PRINCIPALE (Affichée une fois connecté) -->
+  <div id="game-app" class="hidden">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="pack" role="tab" aria-selected="true">
+        Booster
+      </button>
+      <button class="tab-btn" data-tab="binder" role="tab" aria-selected="false">
+        Classeur (<span id="ui-total-cards">0</span>)
+      </button>
+    </nav>
+
+    <main class="container">
+      <!-- SECTION 1 : OUVERTURE DE BOOSTER -->
+      <section id="tab-pack" class="tab-panel active">
+        <div class="pack-controls">
+          <button id="btn-free-pack" class="btn btn-primary">
+            <span class="btn-title">Ouvrir Booster Gratuit</span>
+            <span id="ui-free-timer" class="btn-sub">Prêt !</span>
+          </button>
+
+          <button id="btn-buy-pack" class="btn btn-secondary">
+            <span class="btn-title">Acheter Booster</span>
+            <span class="btn-sub">100 Essences</span>
+          </button>
+        </div>
+
+        <p id="ui-pack-hint" class="pack-hint">
+          Ouvre un booster de 3 cartes (Slot 3 : Rare minimum garanti).
+        </p>
+
+        <div id="pack-stage" class="pack-stage" aria-live="polite">
+          <div class="pack-placeholder">
+            <div class="booster-foil">
+              <span class="foil-set">SET 1 • LEC 2026</span>
+              <strong class="foil-title">LEC PRO PACK</strong>
+              <span class="foil-info">3 CARTES • 1 HIT GARANTI</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div id="pack-actions" class="pack-actions hidden">
-        <button id="btn-reveal-all" class="btn btn-ghost">Tout révéler</button>
-      </div>
-    </section>
+        <div id="pack-actions" class="pack-actions hidden">
+          <button id="btn-reveal-all" class="btn btn-ghost">Tout révéler</button>
+        </div>
+      </section>
 
-    <!-- SECTION 2 : INVENTAIRE / CLASSEUR -->
-    <section id="tab-binder" class="tab-panel">
-      <div class="binder-toolbar">
-        <div class="filter-group">
-          <select id="filter-rarity" aria-label="Filtrer par rareté">
-            <option value="ALL">Toutes raretés</option>
-            <option value="MYTHIC">Mythique</option>
-            <option value="LEGENDARY">Légendaire</option>
-            <option value="EPIC">Épique</option>
-            <option value="RARE">Rare</option>
-            <option value="COMMON">Commune</option>
-          </select>
+      <!-- SECTION 2 : CLASSEUR -->
+      <section id="tab-binder" class="tab-panel">
+        <div class="binder-toolbar">
+          <div class="filter-group">
+            <select id="filter-rarity" aria-label="Filtrer par rareté">
+              <option value="ALL">Toutes raretés</option>
+              <option value="MYTHIC">Mythique</option>
+              <option value="LEGENDARY">Légendaire</option>
+              <option value="EPIC">Épique</option>
+              <option value="RARE">Rare</option>
+              <option value="COMMON">Commune</option>
+            </select>
 
-          <select id="filter-role" aria-label="Filtrer par rôle">
-            <option value="ALL">Tous rôles</option>
-            <option value="TOP">TOP</option>
-            <option value="JGL">JGL</option>
-            <option value="MID">MID</option>
-            <option value="ADC">ADC</option>
-            <option value="SUP">SUP</option>
-          </select>
+            <select id="filter-role" aria-label="Filtrer par rôle">
+              <option value="ALL">Tous rôles</option>
+              <option value="TOP">TOP</option>
+              <option value="JGL">JGL</option>
+              <option value="MID">MID</option>
+              <option value="ADC">ADC</option>
+              <option value="SUP">SUP</option>
+            </select>
+          </div>
+
+          <button id="btn-recycle-all" class="btn btn-danger-outline" disabled>
+            Recycler doublons (+<span id="ui-recycle-preview">0</span> Ess.)
+          </button>
         </div>
 
-        <button id="btn-recycle-all" class="btn btn-danger-outline" disabled>
-          Recycler doublons (+<span id="ui-recycle-preview">0</span> Ess.)
-        </button>
-      </div>
-
-      <div id="binder-grid" class="binder-grid"></div>
-
-      <div class="binder-footer">
-        <button id="btn-reset-save" class="btn-link">
-          Réinitialiser la sauvegarde locale
-        </button>
-      </div>
-    </section>
-  </main>
+        <div id="binder-grid" class="binder-grid"></div>
+      </section>
+    </main>
+  </div>
 
   <!-- Toast de notification -->
   <div id="toast" class="toast hidden" role="status"></div>
 
-  <script src="app.js?v=2"></script>
+  <!-- SDK Supabase v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -874,3 +874,86 @@ select {
 .card-slot.is-flipped .tcg-card {
   opacity: 1;
 }
+
+/* ==========================================================================
+   8. CONNEXION DISCORD & PROFIL HUD (SPRINT 2)
+   ========================================================================== */
+.auth-screen {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.auth-card h2 {
+  font-size: 1.7rem;
+  font-weight: 900;
+}
+
+.auth-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.btn-discord {
+  width: 100%;
+  flex-direction: row;
+  gap: 10px;
+  padding: 14px 18px;
+  background: #5865f2;
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 24px rgba(88, 101, 242, 0.4);
+}
+
+.btn-discord:hover {
+  background: #4752c4;
+}
+
+.user-pill {
+  padding-left: 6px;
+}
+
+.user-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.btn-logout {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.hidden {
+  display: none !important;
+}
