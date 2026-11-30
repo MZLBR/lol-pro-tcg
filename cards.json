@@ -1,52 +1,1408 @@
 [
-  { "id": "LEC-S1-001", "set_id": "lec-2026", "card_number": "001/050", "player_name": "Caps", "team": "G2", "league": "LEC", "role": "MID", "rarity": "MYTHIC", "ovr": 97, "stats": { "laning": 95, "mechanics": 97, "macro": 96, "teamfight": 98, "clutch": 99 }, "tags": ["G2", "LEC", "DK", "GOAT"], "image_url": "assets/players/caps.webp" },
-  { "id": "LEC-S1-002", "set_id": "lec-2026", "card_number": "002/050", "player_name": "Rekkles", "team": "FNC", "league": "LEC", "role": "ADC", "rarity": "MYTHIC", "ovr": 95, "stats": { "laning": 94, "mechanics": 95, "macro": 96, "teamfight": 97, "clutch": 96 }, "tags": ["FNC", "LEC", "SE", "Legend"], "image_url": "assets/players/rekkles.webp" },
-  { "id": "LEC-S1-003", "set_id": "lec-2026", "card_number": "003/050", "player_name": "Canna", "team": "KC", "league": "LEC", "role": "TOP", "rarity": "LEGENDARY", "ovr": 92, "stats": { "laning": 93, "mechanics": 92, "macro": 90, "teamfight": 92, "clutch": 91 }, "tags": ["KC", "LEC", "KR", "AllPro"], "image_url": "assets/players/canna.webp" },
-  { "id": "LEC-S1-004", "set_id": "lec-2026", "card_number": "004/050", "player_name": "Yike", "team": "KC", "league": "LEC", "role": "JGL", "rarity": "LEGENDARY", "ovr": 91, "stats": { "laning": 89, "mechanics": 92, "macro": 91, "teamfight": 92, "clutch": 90 }, "tags": ["KC", "LEC", "SE", "AllPro"], "image_url": "assets/players/yike.webp" },
-  { "id": "LEC-S1-005", "set_id": "lec-2026", "card_number": "005/050", "player_name": "kyeahoo", "team": "KC", "league": "LEC", "role": "MID", "rarity": "LEGENDARY", "ovr": 92, "stats": { "laning": 91, "mechanics": 93, "macro": 91, "teamfight": 93, "clutch": 92 }, "tags": ["KC", "LEC", "KR", "AllPro"], "image_url": "assets/players/kyeahoo.webp" },
-  { "id": "LEC-S1-006", "set_id": "lec-2026", "card_number": "006/050", "player_name": "Hans Sama", "team": "G2", "league": "LEC", "role": "ADC", "rarity": "LEGENDARY", "ovr": 91, "stats": { "laning": 93, "mechanics": 92, "macro": 89, "teamfight": 91, "clutch": 90 }, "tags": ["G2", "LEC", "FR", "Laner"], "image_url": "assets/players/hans_sama.webp" },
-  { "id": "LEC-S1-007", "set_id": "lec-2026", "card_number": "007/050", "player_name": "Busio", "team": "KC", "league": "LEC", "role": "SUP", "rarity": "LEGENDARY", "ovr": 90, "stats": { "laning": 89, "mechanics": 91, "macro": 91, "teamfight": 90, "clutch": 89 }, "tags": ["KC", "LEC", "US", "AllPro"], "image_url": "assets/players/busio.webp" },
-  { "id": "LEC-S1-008", "set_id": "lec-2026", "card_number": "008/050", "player_name": "BrokenBlade", "team": "G2", "league": "LEC", "role": "TOP", "rarity": "EPIC", "ovr": 89, "stats": { "laning": 88, "mechanics": 88, "macro": 90, "teamfight": 90, "clutch": 91 }, "tags": ["G2", "LEC", "DE", "Captain"], "image_url": "assets/players/brokenblade.webp" },
-  { "id": "LEC-S1-009", "set_id": "lec-2026", "card_number": "009/050", "player_name": "Naak Nako", "team": "VIT", "league": "LEC", "role": "TOP", "rarity": "EPIC", "ovr": 88, "stats": { "laning": 89, "mechanics": 90, "macro": 85, "teamfight": 88, "clutch": 87 }, "tags": ["VIT", "LEC", "TR", "AllPro"], "image_url": "assets/players/naak_nako.webp" },
-  { "id": "LEC-S1-010", "set_id": "lec-2026", "card_number": "010/050", "player_name": "SkewMond", "team": "G2", "league": "LEC", "role": "JGL", "rarity": "EPIC", "ovr": 89, "stats": { "laning": 87, "mechanics": 90, "macro": 89, "teamfight": 89, "clutch": 88 }, "tags": ["G2", "LEC", "FR", "AllPro"], "image_url": "assets/players/skewmond.webp" },
-  { "id": "LEC-S1-011", "set_id": "lec-2026", "card_number": "011/050", "player_name": "Elyoya", "team": "MKOI", "league": "LEC", "role": "JGL", "rarity": "EPIC", "ovr": 88, "stats": { "laning": 86, "mechanics": 87, "macro": 91, "teamfight": 89, "clutch": 88 }, "tags": ["MKOI", "LEC", "ES", "Captain"], "image_url": "assets/players/elyoya.webp" },
-  { "id": "LEC-S1-012", "set_id": "lec-2026", "card_number": "012/050", "player_name": "Jojopyun", "team": "MKOI", "league": "LEC", "role": "MID", "rarity": "EPIC", "ovr": 88, "stats": { "laning": 90, "mechanics": 89, "macro": 85, "teamfight": 88, "clutch": 88 }, "tags": ["MKOI", "LEC", "CA", "AllPro"], "image_url": "assets/players/jojopyun.webp" },
-  { "id": "LEC-S1-013", "set_id": "lec-2026", "card_number": "013/050", "player_name": "Caliste", "team": "KC", "league": "LEC", "role": "ADC", "rarity": "EPIC", "ovr": 90, "stats": { "laning": 90, "mechanics": 94, "macro": 86, "teamfight": 91, "clutch": 92 }, "tags": ["KC", "LEC", "FR", "AllPro"], "image_url": "assets/players/caliste.webp" },
-  { "id": "LEC-S1-014", "set_id": "lec-2026", "card_number": "014/050", "player_name": "Labrov", "team": "G2", "league": "LEC", "role": "SUP", "rarity": "EPIC", "ovr": 88, "stats": { "laning": 87, "mechanics": 89, "macro": 88, "teamfight": 89, "clutch": 87 }, "tags": ["G2", "LEC", "GR", "AllPro"], "image_url": "assets/players/labrov.webp" },
-  { "id": "LEC-S1-015", "set_id": "lec-2026", "card_number": "015/050", "player_name": "Mikyx", "team": "SK", "league": "LEC", "role": "SUP", "rarity": "EPIC", "ovr": 87, "stats": { "laning": 85, "mechanics": 87, "macro": 90, "teamfight": 88, "clutch": 87 }, "tags": ["SK", "LEC", "SI", "Veteran"], "image_url": "assets/players/mikyx.webp" },
-  { "id": "LEC-S1-016", "set_id": "lec-2026", "card_number": "016/050", "player_name": "Myrwn", "team": "MKOI", "league": "LEC", "role": "TOP", "rarity": "RARE", "ovr": 85, "stats": { "laning": 84, "mechanics": 87, "macro": 83, "teamfight": 86, "clutch": 85 }, "tags": ["MKOI", "LEC", "ES"], "image_url": "assets/players/myrwn.webp" },
-  { "id": "LEC-S1-017", "set_id": "lec-2026", "card_number": "017/050", "player_name": "Maynter", "team": "NAVI", "league": "LEC", "role": "TOP", "rarity": "RARE", "ovr": 84, "stats": { "laning": 85, "mechanics": 84, "macro": 83, "teamfight": 84, "clutch": 83 }, "tags": ["NAVI", "LEC", "UA"], "image_url": "assets/players/maynter.webp" },
-  { "id": "LEC-S1-018", "set_id": "lec-2026", "card_number": "018/050", "player_name": "Soboro", "team": "FNC", "league": "LEC", "role": "TOP", "rarity": "RARE", "ovr": 82, "stats": { "laning": 83, "mechanics": 83, "macro": 80, "teamfight": 82, "clutch": 81 }, "tags": ["FNC", "LEC", "KR"], "image_url": "assets/players/soboro.webp" },
-  { "id": "LEC-S1-019", "set_id": "lec-2026", "card_number": "019/050", "player_name": "Rhilech", "team": "NAVI", "league": "LEC", "role": "JGL", "rarity": "RARE", "ovr": 86, "stats": { "laning": 84, "mechanics": 87, "macro": 86, "teamfight": 86, "clutch": 85 }, "tags": ["NAVI", "LEC", "TR", "AllPro"], "image_url": "assets/players/rhilech.webp" },
-  { "id": "LEC-S1-020", "set_id": "lec-2026", "card_number": "020/050", "player_name": "Razork", "team": "FNC", "league": "LEC", "role": "JGL", "rarity": "RARE", "ovr": 85, "stats": { "laning": 83, "mechanics": 85, "macro": 86, "teamfight": 86, "clutch": 85 }, "tags": ["FNC", "LEC", "ES"], "image_url": "assets/players/razork.webp" },
-  { "id": "LEC-S1-021", "set_id": "lec-2026", "card_number": "021/050", "player_name": "Lyncas", "team": "VIT", "league": "LEC", "role": "JGL", "rarity": "RARE", "ovr": 83, "stats": { "laning": 82, "mechanics": 84, "macro": 82, "teamfight": 83, "clutch": 82 }, "tags": ["VIT", "LEC", "LT"], "image_url": "assets/players/lyncas.webp" },
-  { "id": "LEC-S1-022", "set_id": "lec-2026", "card_number": "022/050", "player_name": "Vladi", "team": "FNC", "league": "LEC", "role": "MID", "rarity": "RARE", "ovr": 85, "stats": { "laning": 86, "mechanics": 87, "macro": 83, "teamfight": 85, "clutch": 84 }, "tags": ["FNC", "LEC", "GR"], "image_url": "assets/players/vladi.webp" },
-  { "id": "LEC-S1-023", "set_id": "lec-2026", "card_number": "023/050", "player_name": "Poby", "team": "NAVI", "league": "LEC", "role": "MID", "rarity": "RARE", "ovr": 84, "stats": { "laning": 85, "mechanics": 85, "macro": 83, "teamfight": 84, "clutch": 83 }, "tags": ["NAVI", "LEC", "KR"], "image_url": "assets/players/poby.webp" },
-  { "id": "LEC-S1-024", "set_id": "lec-2026", "card_number": "024/050", "player_name": "Jackies", "team": "GX", "league": "LEC", "role": "MID", "rarity": "RARE", "ovr": 84, "stats": { "laning": 85, "mechanics": 86, "macro": 81, "teamfight": 84, "clutch": 84 }, "tags": ["GX", "LEC", "CZ"], "image_url": "assets/players/jackies.webp" },
-  { "id": "LEC-S1-025", "set_id": "lec-2026", "card_number": "025/050", "player_name": "Upset", "team": "FNC", "league": "LEC", "role": "ADC", "rarity": "RARE", "ovr": 85, "stats": { "laning": 87, "mechanics": 86, "macro": 83, "teamfight": 85, "clutch": 83 }, "tags": ["FNC", "LEC", "DE"], "image_url": "assets/players/upset.webp" },
-  { "id": "LEC-S1-026", "set_id": "lec-2026", "card_number": "026/050", "player_name": "Supa", "team": "MKOI", "league": "LEC", "role": "ADC", "rarity": "RARE", "ovr": 85, "stats": { "laning": 84, "mechanics": 86, "macro": 83, "teamfight": 86, "clutch": 85 }, "tags": ["MKOI", "LEC", "ES"], "image_url": "assets/players/supa.webp" },
-  { "id": "LEC-S1-027", "set_id": "lec-2026", "card_number": "027/050", "player_name": "Carzzy", "team": "VIT", "league": "LEC", "role": "ADC", "rarity": "RARE", "ovr": 86, "stats": { "laning": 83, "mechanics": 86, "macro": 85, "teamfight": 88, "clutch": 87 }, "tags": ["VIT", "LEC", "CZ", "AllPro"], "image_url": "assets/players/carzzy.webp" },
-  { "id": "LEC-S1-028", "set_id": "lec-2026", "card_number": "028/050", "player_name": "Alvaro", "team": "MKOI", "league": "LEC", "role": "SUP", "rarity": "RARE", "ovr": 85, "stats": { "laning": 84, "mechanics": 85, "macro": 86, "teamfight": 86, "clutch": 84 }, "tags": ["MKOI", "LEC", "ES"], "image_url": "assets/players/alvaro.webp" },
-  { "id": "LEC-S1-029", "set_id": "lec-2026", "card_number": "029/050", "player_name": "Jun", "team": "GX", "league": "LEC", "role": "SUP", "rarity": "RARE", "ovr": 86, "stats": { "laning": 85, "mechanics": 87, "macro": 86, "teamfight": 87, "clutch": 85 }, "tags": ["GX", "LEC", "KR", "AllPro"], "image_url": "assets/players/jun.webp" },
-  { "id": "LEC-S1-030", "set_id": "lec-2026", "card_number": "030/050", "player_name": "Parus", "team": "NAVI", "league": "LEC", "role": "SUP", "rarity": "RARE", "ovr": 83, "stats": { "laning": 82, "mechanics": 84, "macro": 83, "teamfight": 83, "clutch": 82 }, "tags": ["NAVI", "LEC", "TR"], "image_url": "assets/players/parus.webp" },
-  { "id": "LEC-S1-031", "set_id": "lec-2026", "card_number": "031/050", "player_name": "Tracyn", "team": "TH", "league": "LEC", "role": "TOP", "rarity": "COMMON", "ovr": 78, "stats": { "laning": 79, "mechanics": 79, "macro": 77, "teamfight": 78, "clutch": 77 }, "tags": ["TH", "LEC", "PL"], "image_url": "assets/players/tracyn.webp" },
-  { "id": "LEC-S1-032", "set_id": "lec-2026", "card_number": "032/050", "player_name": "Lot", "team": "GX", "league": "LEC", "role": "TOP", "rarity": "COMMON", "ovr": 78, "stats": { "laning": 79, "mechanics": 78, "macro": 77, "teamfight": 78, "clutch": 77 }, "tags": ["GX", "LEC", "TR"], "image_url": "assets/players/lot.webp" },
-  { "id": "LEC-S1-033", "set_id": "lec-2026", "card_number": "033/050", "player_name": "JNX", "team": "SK", "league": "LEC", "role": "TOP", "rarity": "COMMON", "ovr": 77, "stats": { "laning": 77, "mechanics": 76, "macro": 78, "teamfight": 77, "clutch": 76 }, "tags": ["SK", "LEC", "DE"], "image_url": "assets/players/jnx.webp" },
-  { "id": "LEC-S1-034", "set_id": "lec-2026", "card_number": "034/050", "player_name": "Irrelevant", "team": "SHFT", "league": "LEC", "role": "TOP", "rarity": "COMMON", "ovr": 79, "stats": { "laning": 80, "mechanics": 79, "macro": 79, "teamfight": 78, "clutch": 78 }, "tags": ["SHFT", "LEC", "DE"], "image_url": "assets/players/irrelevant.webp" },
-  { "id": "LEC-S1-035", "set_id": "lec-2026", "card_number": "035/050", "player_name": "Daglas", "team": "TH", "league": "LEC", "role": "JGL", "rarity": "COMMON", "ovr": 78, "stats": { "laning": 77, "mechanics": 79, "macro": 78, "teamfight": 78, "clutch": 77 }, "tags": ["TH", "LEC", "PL"], "image_url": "assets/players/daglas.webp" },
-  { "id": "LEC-S1-036", "set_id": "lec-2026", "card_number": "036/050", "player_name": "Closer", "team": "GX", "league": "LEC", "role": "JGL", "rarity": "COMMON", "ovr": 79, "stats": { "laning": 78, "mechanics": 79, "macro": 80, "teamfight": 80, "clutch": 79 }, "tags": ["GX", "LEC", "TR"], "image_url": "assets/players/closer.webp" },
-  { "id": "LEC-S1-037", "set_id": "lec-2026", "card_number": "037/050", "player_name": "Isma", "team": "SK", "league": "LEC", "role": "JGL", "rarity": "COMMON", "ovr": 76, "stats": { "laning": 75, "mechanics": 77, "macro": 76, "teamfight": 76, "clutch": 75 }, "tags": ["SK", "LEC", "FR"], "image_url": "assets/players/isma.webp" },
-  { "id": "LEC-S1-038", "set_id": "lec-2026", "card_number": "038/050", "player_name": "113", "team": "SHFT", "league": "LEC", "role": "JGL", "rarity": "COMMON", "ovr": 77, "stats": { "laning": 76, "mechanics": 79, "macro": 75, "teamfight": 78, "clutch": 78 }, "tags": ["SHFT", "LEC", "TR"], "image_url": "assets/players/113.webp" },
-  { "id": "LEC-S1-039", "set_id": "lec-2026", "card_number": "039/050", "player_name": "FIESTA", "team": "VIT", "league": "LEC", "role": "MID", "rarity": "COMMON", "ovr": 79, "stats": { "laning": 80, "mechanics": 80, "macro": 78, "teamfight": 79, "clutch": 78 }, "tags": ["VIT", "LEC", "KR"], "image_url": "assets/players/fiesta.webp" },
-  { "id": "LEC-S1-040", "set_id": "lec-2026", "card_number": "040/050", "player_name": "Serin", "team": "TH", "league": "LEC", "role": "MID", "rarity": "COMMON", "ovr": 77, "stats": { "laning": 77, "mechanics": 78, "macro": 76, "teamfight": 77, "clutch": 76 }, "tags": ["TH", "LEC", "TR"], "image_url": "assets/players/serin.webp" },
-  { "id": "LEC-S1-041", "set_id": "lec-2026", "card_number": "041/050", "player_name": "Reeker", "team": "SK", "league": "LEC", "role": "MID", "rarity": "COMMON", "ovr": 76, "stats": { "laning": 76, "mechanics": 76, "macro": 77, "teamfight": 76, "clutch": 75 }, "tags": ["SK", "LEC", "DE"], "image_url": "assets/players/reeker.webp" },
-  { "id": "LEC-S1-042", "set_id": "lec-2026", "card_number": "042/050", "player_name": "Nuc", "team": "SHFT", "league": "LEC", "role": "MID", "rarity": "COMMON", "ovr": 80, "stats": { "laning": 80, "mechanics": 80, "macro": 81, "teamfight": 80, "clutch": 79 }, "tags": ["SHFT", "LEC", "FR"], "image_url": "assets/players/nuc.webp" },
-  { "id": "LEC-S1-043", "set_id": "lec-2026", "card_number": "043/050", "player_name": "SamD", "team": "NAVI", "league": "LEC", "role": "ADC", "rarity": "COMMON", "ovr": 81, "stats": { "laning": 82, "mechanics": 82, "macro": 79, "teamfight": 81, "clutch": 80 }, "tags": ["NAVI", "LEC", "KR"], "image_url": "assets/players/samd.webp" },
-  { "id": "LEC-S1-044", "set_id": "lec-2026", "card_number": "044/050", "player_name": "Noah", "team": "GX", "league": "LEC", "role": "ADC", "rarity": "COMMON", "ovr": 80, "stats": { "laning": 81, "mechanics": 82, "macro": 78, "teamfight": 80, "clutch": 78 }, "tags": ["GX", "LEC", "KR"], "image_url": "assets/players/noah.webp" },
-  { "id": "LEC-S1-045", "set_id": "lec-2026", "card_number": "045/050", "player_name": "Hype", "team": "TH", "league": "LEC", "role": "ADC", "rarity": "COMMON", "ovr": 78, "stats": { "laning": 79, "mechanics": 79, "macro": 77, "teamfight": 78, "clutch": 77 }, "tags": ["TH", "LEC", "KR"], "image_url": "assets/players/hype.webp" },
-  { "id": "LEC-S1-046", "set_id": "lec-2026", "card_number": "046/050", "player_name": "Paduck", "team": "SHFT", "league": "LEC", "role": "ADC", "rarity": "COMMON", "ovr": 78, "stats": { "laning": 79, "mechanics": 79, "macro": 77, "teamfight": 78, "clutch": 77 }, "tags": ["SHFT", "LEC", "KR"], "image_url": "assets/players/paduck.webp" },
-  { "id": "LEC-S1-047", "set_id": "lec-2026", "card_number": "047/050", "player_name": "Lospa", "team": "FNC", "league": "LEC", "role": "SUP", "rarity": "COMMON", "ovr": 78, "stats": { "laning": 77, "mechanics": 79, "macro": 78, "teamfight": 78, "clutch": 77 }, "tags": ["FNC", "LEC", "KR"], "image_url": "assets/players/lospa.webp" },
-  { "id": "LEC-S1-048", "set_id": "lec-2026", "card_number": "048/050", "player_name": "Stend", "team": "SHFT", "league": "LEC", "role": "SUP", "rarity": "COMMON", "ovr": 78, "stats": { "laning": 77, "mechanics": 78, "macro": 78, "teamfight": 79, "clutch": 77 }, "tags": ["SHFT", "LEC", "FR"], "image_url": "assets/players/stend.webp" },
-  { "id": "LEC-S1-049", "set_id": "lec-2026", "card_number": "049/050", "player_name": "Way", "team": "TH", "league": "LEC", "role": "SUP", "rarity": "COMMON", "ovr": 77, "stats": { "laning": 76, "mechanics": 77, "macro": 77, "teamfight": 78, "clutch": 76 }, "tags": ["TH", "LEC", "KR"], "image_url": "assets/players/way.webp" },
-  { "id": "LEC-S1-050", "set_id": "lec-2026", "card_number": "050/050", "player_name": "Hylissang", "team": "VIT", "league": "LEC", "role": "SUP", "rarity": "COMMON", "ovr": 79, "stats": { "laning": 77, "mechanics": 78, "macro": 79, "teamfight": 80, "clutch": 82 }, "tags": ["VIT", "LEC", "BG", "Veteran"], "image_url": "assets/players/hylissang.webp" }
+  {
+    "id": "LEC-S1-001",
+    "set_id": "lec-2026",
+    "card_number": "001/050",
+    "player_name": "Caps",
+    "team": "G2",
+    "league": "LEC",
+    "role": "MID",
+    "rarity": "MYTHIC",
+    "ovr": 97,
+    "stats": {
+      "laning": 95,
+      "mechanics": 97,
+      "macro": 96,
+      "teamfight": 98,
+      "clutch": 99
+    },
+    "tags": [
+      "G2",
+      "LEC",
+      "DK",
+      "GOAT"
+    ],
+    "image_url": "assets/players/caps.webp"
+  },
+  {
+    "id": "LEC-S1-002",
+    "set_id": "lec-2026",
+    "card_number": "002/050",
+    "player_name": "Rekkles",
+    "team": "FNC",
+    "league": "LEC",
+    "role": "ADC",
+    "rarity": "MYTHIC",
+    "ovr": 95,
+    "stats": {
+      "laning": 94,
+      "mechanics": 95,
+      "macro": 96,
+      "teamfight": 97,
+      "clutch": 96
+    },
+    "tags": [
+      "FNC",
+      "LEC",
+      "SE",
+      "Legend"
+    ],
+    "image_url": "assets/players/rekkles.webp"
+  },
+  {
+    "id": "LEC-S1-003",
+    "set_id": "lec-2026",
+    "card_number": "003/050",
+    "player_name": "Canna",
+    "team": "KC",
+    "league": "LEC",
+    "role": "TOP",
+    "rarity": "LEGENDARY",
+    "ovr": 92,
+    "stats": {
+      "laning": 93,
+      "mechanics": 92,
+      "macro": 90,
+      "teamfight": 92,
+      "clutch": 91
+    },
+    "tags": [
+      "KC",
+      "LEC",
+      "KR",
+      "AllPro"
+    ],
+    "image_url": "assets/players/canna.webp"
+  },
+  {
+    "id": "LEC-S1-004",
+    "set_id": "lec-2026",
+    "card_number": "004/050",
+    "player_name": "Yike",
+    "team": "KC",
+    "league": "LEC",
+    "role": "JGL",
+    "rarity": "LEGENDARY",
+    "ovr": 91,
+    "stats": {
+      "laning": 89,
+      "mechanics": 92,
+      "macro": 91,
+      "teamfight": 92,
+      "clutch": 90
+    },
+    "tags": [
+      "KC",
+      "LEC",
+      "SE",
+      "AllPro"
+    ],
+    "image_url": "assets/players/yike.webp"
+  },
+  {
+    "id": "LEC-S1-005",
+    "set_id": "lec-2026",
+    "card_number": "005/050",
+    "player_name": "kyeahoo",
+    "team": "KC",
+    "league": "LEC",
+    "role": "MID",
+    "rarity": "LEGENDARY",
+    "ovr": 92,
+    "stats": {
+      "laning": 91,
+      "mechanics": 93,
+      "macro": 91,
+      "teamfight": 93,
+      "clutch": 92
+    },
+    "tags": [
+      "KC",
+      "LEC",
+      "KR",
+      "AllPro"
+    ],
+    "image_url": "assets/players/kyeahoo.webp"
+  },
+  {
+    "id": "LEC-S1-006",
+    "set_id": "lec-2026",
+    "card_number": "006/050",
+    "player_name": "Hans Sama",
+    "team": "G2",
+    "league": "LEC",
+    "role": "ADC",
+    "rarity": "LEGENDARY",
+    "ovr": 91,
+    "stats": {
+      "laning": 93,
+      "mechanics": 92,
+      "macro": 89,
+      "teamfight": 91,
+      "clutch": 90
+    },
+    "tags": [
+      "G2",
+      "LEC",
+      "FR",
+      "Laner"
+    ],
+    "image_url": "assets/players/hans_sama.webp"
+  },
+  {
+    "id": "LEC-S1-007",
+    "set_id": "lec-2026",
+    "card_number": "007/050",
+    "player_name": "Busio",
+    "team": "KC",
+    "league": "LEC",
+    "role": "SUP",
+    "rarity": "LEGENDARY",
+    "ovr": 90,
+    "stats": {
+      "laning": 89,
+      "mechanics": 91,
+      "macro": 91,
+      "teamfight": 90,
+      "clutch": 89
+    },
+    "tags": [
+      "KC",
+      "LEC",
+      "US",
+      "AllPro"
+    ],
+    "image_url": "assets/players/busio.webp"
+  },
+  {
+    "id": "LEC-S1-008",
+    "set_id": "lec-2026",
+    "card_number": "008/050",
+    "player_name": "BrokenBlade",
+    "team": "G2",
+    "league": "LEC",
+    "role": "TOP",
+    "rarity": "EPIC",
+    "ovr": 89,
+    "stats": {
+      "laning": 88,
+      "mechanics": 88,
+      "macro": 90,
+      "teamfight": 90,
+      "clutch": 91
+    },
+    "tags": [
+      "G2",
+      "LEC",
+      "DE",
+      "Captain"
+    ],
+    "image_url": "assets/players/brokenblade.webp"
+  },
+  {
+    "id": "LEC-S1-009",
+    "set_id": "lec-2026",
+    "card_number": "009/050",
+    "player_name": "Naak Nako",
+    "team": "VIT",
+    "league": "LEC",
+    "role": "TOP",
+    "rarity": "EPIC",
+    "ovr": 88,
+    "stats": {
+      "laning": 89,
+      "mechanics": 90,
+      "macro": 85,
+      "teamfight": 88,
+      "clutch": 87
+    },
+    "tags": [
+      "VIT",
+      "LEC",
+      "TR",
+      "AllPro"
+    ],
+    "image_url": "assets/players/naak_nako.webp"
+  },
+  {
+    "id": "LEC-S1-010",
+    "set_id": "lec-2026",
+    "card_number": "010/050",
+    "player_name": "SkewMond",
+    "team": "G2",
+    "league": "LEC",
+    "role": "JGL",
+    "rarity": "EPIC",
+    "ovr": 89,
+    "stats": {
+      "laning": 87,
+      "mechanics": 90,
+      "macro": 89,
+      "teamfight": 89,
+      "clutch": 88
+    },
+    "tags": [
+      "G2",
+      "LEC",
+      "FR",
+      "AllPro"
+    ],
+    "image_url": "assets/players/skewmond.webp"
+  },
+  {
+    "id": "LEC-S1-011",
+    "set_id": "lec-2026",
+    "card_number": "011/050",
+    "player_name": "Elyoya",
+    "team": "MKOI",
+    "league": "LEC",
+    "role": "JGL",
+    "rarity": "EPIC",
+    "ovr": 88,
+    "stats": {
+      "laning": 86,
+      "mechanics": 87,
+      "macro": 91,
+      "teamfight": 89,
+      "clutch": 88
+    },
+    "tags": [
+      "MKOI",
+      "LEC",
+      "ES",
+      "Captain"
+    ],
+    "image_url": "assets/players/elyoya.webp"
+  },
+  {
+    "id": "LEC-S1-012",
+    "set_id": "lec-2026",
+    "card_number": "012/050",
+    "player_name": "Jojopyun",
+    "team": "MKOI",
+    "league": "LEC",
+    "role": "MID",
+    "rarity": "EPIC",
+    "ovr": 88,
+    "stats": {
+      "laning": 90,
+      "mechanics": 89,
+      "macro": 85,
+      "teamfight": 88,
+      "clutch": 88
+    },
+    "tags": [
+      "MKOI",
+      "LEC",
+      "CA",
+      "AllPro"
+    ],
+    "image_url": "assets/players/jojopyun.webp"
+  },
+  {
+    "id": "LEC-S1-013",
+    "set_id": "lec-2026",
+    "card_number": "013/050",
+    "player_name": "Caliste",
+    "team": "KC",
+    "league": "LEC",
+    "role": "ADC",
+    "rarity": "EPIC",
+    "ovr": 90,
+    "stats": {
+      "laning": 90,
+      "mechanics": 94,
+      "macro": 86,
+      "teamfight": 91,
+      "clutch": 92
+    },
+    "tags": [
+      "KC",
+      "LEC",
+      "FR",
+      "AllPro"
+    ],
+    "image_url": "assets/players/caliste.webp"
+  },
+  {
+    "id": "LEC-S1-014",
+    "set_id": "lec-2026",
+    "card_number": "014/050",
+    "player_name": "Labrov",
+    "team": "G2",
+    "league": "LEC",
+    "role": "SUP",
+    "rarity": "EPIC",
+    "ovr": 88,
+    "stats": {
+      "laning": 87,
+      "mechanics": 89,
+      "macro": 88,
+      "teamfight": 89,
+      "clutch": 87
+    },
+    "tags": [
+      "G2",
+      "LEC",
+      "GR",
+      "AllPro"
+    ],
+    "image_url": "assets/players/labrov.webp"
+  },
+  {
+    "id": "LEC-S1-015",
+    "set_id": "lec-2026",
+    "card_number": "015/050",
+    "player_name": "Mikyx",
+    "team": "SK",
+    "league": "LEC",
+    "role": "SUP",
+    "rarity": "EPIC",
+    "ovr": 87,
+    "stats": {
+      "laning": 85,
+      "mechanics": 87,
+      "macro": 90,
+      "teamfight": 88,
+      "clutch": 87
+    },
+    "tags": [
+      "SK",
+      "LEC",
+      "SI",
+      "Veteran"
+    ],
+    "image_url": "assets/players/mikyx.webp"
+  },
+  {
+    "id": "LEC-S1-016",
+    "set_id": "lec-2026",
+    "card_number": "016/050",
+    "player_name": "Myrwn",
+    "team": "MKOI",
+    "league": "LEC",
+    "role": "TOP",
+    "rarity": "RARE",
+    "ovr": 85,
+    "stats": {
+      "laning": 84,
+      "mechanics": 87,
+      "macro": 83,
+      "teamfight": 86,
+      "clutch": 85
+    },
+    "tags": [
+      "MKOI",
+      "LEC",
+      "ES"
+    ],
+    "image_url": "assets/players/myrwn.webp"
+  },
+  {
+    "id": "LEC-S1-017",
+    "set_id": "lec-2026",
+    "card_number": "017/050",
+    "player_name": "Maynter",
+    "team": "NAVI",
+    "league": "LEC",
+    "role": "TOP",
+    "rarity": "RARE",
+    "ovr": 84,
+    "stats": {
+      "laning": 85,
+      "mechanics": 84,
+      "macro": 83,
+      "teamfight": 84,
+      "clutch": 83
+    },
+    "tags": [
+      "NAVI",
+      "LEC",
+      "UA"
+    ],
+    "image_url": "assets/players/maynter.webp"
+  },
+  {
+    "id": "LEC-S1-018",
+    "set_id": "lec-2026",
+    "card_number": "018/050",
+    "player_name": "Soboro",
+    "team": "FNC",
+    "league": "LEC",
+    "role": "TOP",
+    "rarity": "RARE",
+    "ovr": 82,
+    "stats": {
+      "laning": 83,
+      "mechanics": 83,
+      "macro": 80,
+      "teamfight": 82,
+      "clutch": 81
+    },
+    "tags": [
+      "FNC",
+      "LEC",
+      "KR"
+    ],
+    "image_url": "assets/players/soboro.webp"
+  },
+  {
+    "id": "LEC-S1-019",
+    "set_id": "lec-2026",
+    "card_number": "019/050",
+    "player_name": "Rhilech",
+    "team": "NAVI",
+    "league": "LEC",
+    "role": "JGL",
+    "rarity": "RARE",
+    "ovr": 86,
+    "stats": {
+      "laning": 84,
+      "mechanics": 87,
+      "macro": 86,
+      "teamfight": 86,
+      "clutch": 85
+    },
+    "tags": [
+      "NAVI",
+      "LEC",
+      "TR",
+      "AllPro"
+    ],
+    "image_url": "assets/players/rhilech.webp"
+  },
+  {
+    "id": "LEC-S1-020",
+    "set_id": "lec-2026",
+    "card_number": "020/050",
+    "player_name": "Razork",
+    "team": "FNC",
+    "league": "LEC",
+    "role": "JGL",
+    "rarity": "RARE",
+    "ovr": 85,
+    "stats": {
+      "laning": 83,
+      "mechanics": 85,
+      "macro": 86,
+      "teamfight": 86,
+      "clutch": 85
+    },
+    "tags": [
+      "FNC",
+      "LEC",
+      "ES"
+    ],
+    "image_url": "assets/players/razork.webp"
+  },
+  {
+    "id": "LEC-S1-021",
+    "set_id": "lec-2026",
+    "card_number": "021/050",
+    "player_name": "Lyncas",
+    "team": "VIT",
+    "league": "LEC",
+    "role": "JGL",
+    "rarity": "RARE",
+    "ovr": 83,
+    "stats": {
+      "laning": 82,
+      "mechanics": 84,
+      "macro": 82,
+      "teamfight": 83,
+      "clutch": 82
+    },
+    "tags": [
+      "VIT",
+      "LEC",
+      "LT"
+    ],
+    "image_url": "assets/players/lyncas.webp"
+  },
+  {
+    "id": "LEC-S1-022",
+    "set_id": "lec-2026",
+    "card_number": "022/050",
+    "player_name": "Vladi",
+    "team": "FNC",
+    "league": "LEC",
+    "role": "MID",
+    "rarity": "RARE",
+    "ovr": 85,
+    "stats": {
+      "laning": 86,
+      "mechanics": 87,
+      "macro": 83,
+      "teamfight": 85,
+      "clutch": 84
+    },
+    "tags": [
+      "FNC",
+      "LEC",
+      "GR"
+    ],
+    "image_url": "assets/players/vladi.webp"
+  },
+  {
+    "id": "LEC-S1-023",
+    "set_id": "lec-2026",
+    "card_number": "023/050",
+    "player_name": "Poby",
+    "team": "NAVI",
+    "league": "LEC",
+    "role": "MID",
+    "rarity": "RARE",
+    "ovr": 84,
+    "stats": {
+      "laning": 85,
+      "mechanics": 85,
+      "macro": 83,
+      "teamfight": 84,
+      "clutch": 83
+    },
+    "tags": [
+      "NAVI",
+      "LEC",
+      "KR"
+    ],
+    "image_url": "assets/players/poby.webp"
+  },
+  {
+    "id": "LEC-S1-024",
+    "set_id": "lec-2026",
+    "card_number": "024/050",
+    "player_name": "Jackies",
+    "team": "GX",
+    "league": "LEC",
+    "role": "MID",
+    "rarity": "RARE",
+    "ovr": 84,
+    "stats": {
+      "laning": 85,
+      "mechanics": 86,
+      "macro": 81,
+      "teamfight": 84,
+      "clutch": 84
+    },
+    "tags": [
+      "GX",
+      "LEC",
+      "CZ"
+    ],
+    "image_url": "assets/players/jackies.webp"
+  },
+  {
+    "id": "LEC-S1-025",
+    "set_id": "lec-2026",
+    "card_number": "025/050",
+    "player_name": "Upset",
+    "team": "FNC",
+    "league": "LEC",
+    "role": "ADC",
+    "rarity": "RARE",
+    "ovr": 85,
+    "stats": {
+      "laning": 87,
+      "mechanics": 86,
+      "macro": 83,
+      "teamfight": 85,
+      "clutch": 83
+    },
+    "tags": [
+      "FNC",
+      "LEC",
+      "DE"
+    ],
+    "image_url": "assets/players/upset.webp"
+  },
+  {
+    "id": "LEC-S1-026",
+    "set_id": "lec-2026",
+    "card_number": "026/050",
+    "player_name": "Supa",
+    "team": "MKOI",
+    "league": "LEC",
+    "role": "ADC",
+    "rarity": "RARE",
+    "ovr": 85,
+    "stats": {
+      "laning": 84,
+      "mechanics": 86,
+      "macro": 83,
+      "teamfight": 86,
+      "clutch": 85
+    },
+    "tags": [
+      "MKOI",
+      "LEC",
+      "ES"
+    ],
+    "image_url": "assets/players/supa.webp"
+  },
+  {
+    "id": "LEC-S1-027",
+    "set_id": "lec-2026",
+    "card_number": "027/050",
+    "player_name": "Carzzy",
+    "team": "VIT",
+    "league": "LEC",
+    "role": "ADC",
+    "rarity": "RARE",
+    "ovr": 86,
+    "stats": {
+      "laning": 83,
+      "mechanics": 86,
+      "macro": 85,
+      "teamfight": 88,
+      "clutch": 87
+    },
+    "tags": [
+      "VIT",
+      "LEC",
+      "CZ",
+      "AllPro"
+    ],
+    "image_url": "assets/players/carzzy.webp"
+  },
+  {
+    "id": "LEC-S1-028",
+    "set_id": "lec-2026",
+    "card_number": "028/050",
+    "player_name": "Alvaro",
+    "team": "MKOI",
+    "league": "LEC",
+    "role": "SUP",
+    "rarity": "RARE",
+    "ovr": 85,
+    "stats": {
+      "laning": 84,
+      "mechanics": 85,
+      "macro": 86,
+      "teamfight": 86,
+      "clutch": 84
+    },
+    "tags": [
+      "MKOI",
+      "LEC",
+      "ES"
+    ],
+    "image_url": "assets/players/alvaro.webp"
+  },
+  {
+    "id": "LEC-S1-029",
+    "set_id": "lec-2026",
+    "card_number": "029/050",
+    "player_name": "Jun",
+    "team": "GX",
+    "league": "LEC",
+    "role": "SUP",
+    "rarity": "RARE",
+    "ovr": 86,
+    "stats": {
+      "laning": 85,
+      "mechanics": 87,
+      "macro": 86,
+      "teamfight": 87,
+      "clutch": 85
+    },
+    "tags": [
+      "GX",
+      "LEC",
+      "KR",
+      "AllPro"
+    ],
+    "image_url": "assets/players/jun.webp"
+  },
+  {
+    "id": "LEC-S1-030",
+    "set_id": "lec-2026",
+    "card_number": "030/050",
+    "player_name": "Parus",
+    "team": "NAVI",
+    "league": "LEC",
+    "role": "SUP",
+    "rarity": "RARE",
+    "ovr": 83,
+    "stats": {
+      "laning": 82,
+      "mechanics": 84,
+      "macro": 83,
+      "teamfight": 83,
+      "clutch": 82
+    },
+    "tags": [
+      "NAVI",
+      "LEC",
+      "TR"
+    ],
+    "image_url": "assets/players/parus.webp"
+  },
+  {
+    "id": "LEC-S1-031",
+    "set_id": "lec-2026",
+    "card_number": "031/050",
+    "player_name": "Tracyn",
+    "team": "TH",
+    "league": "LEC",
+    "role": "TOP",
+    "rarity": "COMMON",
+    "ovr": 78,
+    "stats": {
+      "laning": 79,
+      "mechanics": 79,
+      "macro": 77,
+      "teamfight": 78,
+      "clutch": 77
+    },
+    "tags": [
+      "TH",
+      "LEC",
+      "PL"
+    ],
+    "image_url": "assets/players/tracyn.webp"
+  },
+  {
+    "id": "LEC-S1-032",
+    "set_id": "lec-2026",
+    "card_number": "032/050",
+    "player_name": "Lot",
+    "team": "GX",
+    "league": "LEC",
+    "role": "TOP",
+    "rarity": "COMMON",
+    "ovr": 78,
+    "stats": {
+      "laning": 79,
+      "mechanics": 78,
+      "macro": 77,
+      "teamfight": 78,
+      "clutch": 77
+    },
+    "tags": [
+      "GX",
+      "LEC",
+      "TR"
+    ],
+    "image_url": "assets/players/lot.webp"
+  },
+  {
+    "id": "LEC-S1-033",
+    "set_id": "lec-2026",
+    "card_number": "033/050",
+    "player_name": "JNX",
+    "team": "SK",
+    "league": "LEC",
+    "role": "TOP",
+    "rarity": "COMMON",
+    "ovr": 77,
+    "stats": {
+      "laning": 77,
+      "mechanics": 76,
+      "macro": 78,
+      "teamfight": 77,
+      "clutch": 76
+    },
+    "tags": [
+      "SK",
+      "LEC",
+      "DE"
+    ],
+    "image_url": "assets/players/jnx.webp"
+  },
+  {
+    "id": "LEC-S1-034",
+    "set_id": "lec-2026",
+    "card_number": "034/050",
+    "player_name": "Irrelevant",
+    "team": "SHFT",
+    "league": "LEC",
+    "role": "TOP",
+    "rarity": "COMMON",
+    "ovr": 79,
+    "stats": {
+      "laning": 80,
+      "mechanics": 79,
+      "macro": 79,
+      "teamfight": 78,
+      "clutch": 78
+    },
+    "tags": [
+      "SHFT",
+      "LEC",
+      "DE"
+    ],
+    "image_url": "assets/players/irrelevant.webp"
+  },
+  {
+    "id": "LEC-S1-035",
+    "set_id": "lec-2026",
+    "card_number": "035/050",
+    "player_name": "Daglas",
+    "team": "TH",
+    "league": "LEC",
+    "role": "JGL",
+    "rarity": "COMMON",
+    "ovr": 78,
+    "stats": {
+      "laning": 77,
+      "mechanics": 79,
+      "macro": 78,
+      "teamfight": 78,
+      "clutch": 77
+    },
+    "tags": [
+      "TH",
+      "LEC",
+      "PL"
+    ],
+    "image_url": "assets/players/daglas.webp"
+  },
+  {
+    "id": "LEC-S1-036",
+    "set_id": "lec-2026",
+    "card_number": "036/050",
+    "player_name": "Closer",
+    "team": "GX",
+    "league": "LEC",
+    "role": "JGL",
+    "rarity": "COMMON",
+    "ovr": 79,
+    "stats": {
+      "laning": 78,
+      "mechanics": 79,
+      "macro": 80,
+      "teamfight": 80,
+      "clutch": 79
+    },
+    "tags": [
+      "GX",
+      "LEC",
+      "TR"
+    ],
+    "image_url": "assets/players/closer.webp"
+  },
+  {
+    "id": "LEC-S1-037",
+    "set_id": "lec-2026",
+    "card_number": "037/050",
+    "player_name": "Isma",
+    "team": "GX",
+    "league": "LEC",
+    "role": "JGL",
+    "rarity": "COMMON",
+    "ovr": 76,
+    "stats": {
+      "laning": 75,
+      "mechanics": 77,
+      "macro": 76,
+      "teamfight": 76,
+      "clutch": 75
+    },
+    "tags": [
+      "SK",
+      "LEC",
+      "FR"
+    ],
+    "image_url": "assets/players/isma.webp"
+  },
+  {
+    "id": "LEC-S1-038",
+    "set_id": "lec-2026",
+    "card_number": "038/050",
+    "player_name": "113",
+    "team": "SHFT",
+    "league": "LEC",
+    "role": "JGL",
+    "rarity": "COMMON",
+    "ovr": 77,
+    "stats": {
+      "laning": 76,
+      "mechanics": 79,
+      "macro": 75,
+      "teamfight": 78,
+      "clutch": 78
+    },
+    "tags": [
+      "SHFT",
+      "LEC",
+      "TR"
+    ],
+    "image_url": "assets/players/113.webp"
+  },
+  {
+    "id": "LEC-S1-039",
+    "set_id": "lec-2026",
+    "card_number": "039/050",
+    "player_name": "FIESTA",
+    "team": "VIT",
+    "league": "LEC",
+    "role": "MID",
+    "rarity": "COMMON",
+    "ovr": 79,
+    "stats": {
+      "laning": 80,
+      "mechanics": 80,
+      "macro": 78,
+      "teamfight": 79,
+      "clutch": 78
+    },
+    "tags": [
+      "VIT",
+      "LEC",
+      "KR"
+    ],
+    "image_url": "assets/players/fiesta.webp"
+  },
+  {
+    "id": "LEC-S1-040",
+    "set_id": "lec-2026",
+    "card_number": "040/050",
+    "player_name": "Serin",
+    "team": "TH",
+    "league": "LEC",
+    "role": "MID",
+    "rarity": "COMMON",
+    "ovr": 77,
+    "stats": {
+      "laning": 77,
+      "mechanics": 78,
+      "macro": 76,
+      "teamfight": 77,
+      "clutch": 76
+    },
+    "tags": [
+      "TH",
+      "LEC",
+      "TR"
+    ],
+    "image_url": "assets/players/serin.webp"
+  },
+  {
+    "id": "LEC-S1-041",
+    "set_id": "lec-2026",
+    "card_number": "041/050",
+    "player_name": "Reeker",
+    "team": "SK",
+    "league": "LEC",
+    "role": "MID",
+    "rarity": "COMMON",
+    "ovr": 76,
+    "stats": {
+      "laning": 76,
+      "mechanics": 76,
+      "macro": 77,
+      "teamfight": 76,
+      "clutch": 75
+    },
+    "tags": [
+      "SK",
+      "LEC",
+      "DE"
+    ],
+    "image_url": "assets/players/reeker.webp"
+  },
+  {
+    "id": "LEC-S1-042",
+    "set_id": "lec-2026",
+    "card_number": "042/050",
+    "player_name": "Nuc",
+    "team": "SHFT",
+    "league": "LEC",
+    "role": "MID",
+    "rarity": "COMMON",
+    "ovr": 80,
+    "stats": {
+      "laning": 80,
+      "mechanics": 80,
+      "macro": 81,
+      "teamfight": 80,
+      "clutch": 79
+    },
+    "tags": [
+      "SHFT",
+      "LEC",
+      "FR"
+    ],
+    "image_url": "assets/players/nuc.webp"
+  },
+  {
+    "id": "LEC-S1-043",
+    "set_id": "lec-2026",
+    "card_number": "043/050",
+    "player_name": "SamD",
+    "team": "NAVI",
+    "league": "LEC",
+    "role": "ADC",
+    "rarity": "COMMON",
+    "ovr": 81,
+    "stats": {
+      "laning": 82,
+      "mechanics": 82,
+      "macro": 79,
+      "teamfight": 81,
+      "clutch": 80
+    },
+    "tags": [
+      "NAVI",
+      "LEC",
+      "KR"
+    ],
+    "image_url": "assets/players/samd.webp"
+  },
+  {
+    "id": "LEC-S1-044",
+    "set_id": "lec-2026",
+    "card_number": "044/050",
+    "player_name": "Noah",
+    "team": "GX",
+    "league": "LEC",
+    "role": "ADC",
+    "rarity": "COMMON",
+    "ovr": 80,
+    "stats": {
+      "laning": 81,
+      "mechanics": 82,
+      "macro": 78,
+      "teamfight": 80,
+      "clutch": 78
+    },
+    "tags": [
+      "GX",
+      "LEC",
+      "KR"
+    ],
+    "image_url": "assets/players/noah.webp"
+  },
+  {
+    "id": "LEC-S1-045",
+    "set_id": "lec-2026",
+    "card_number": "045/050",
+    "player_name": "Hype",
+    "team": "TH",
+    "league": "LEC",
+    "role": "ADC",
+    "rarity": "COMMON",
+    "ovr": 78,
+    "stats": {
+      "laning": 79,
+      "mechanics": 79,
+      "macro": 77,
+      "teamfight": 78,
+      "clutch": 77
+    },
+    "tags": [
+      "TH",
+      "LEC",
+      "KR"
+    ],
+    "image_url": "assets/players/hype.webp"
+  },
+  {
+    "id": "LEC-S1-046",
+    "set_id": "lec-2026",
+    "card_number": "046/050",
+    "player_name": "Paduck",
+    "team": "SHFT",
+    "league": "LEC",
+    "role": "ADC",
+    "rarity": "COMMON",
+    "ovr": 78,
+    "stats": {
+      "laning": 79,
+      "mechanics": 79,
+      "macro": 77,
+      "teamfight": 78,
+      "clutch": 77
+    },
+    "tags": [
+      "SHFT",
+      "LEC",
+      "KR"
+    ],
+    "image_url": "assets/players/paduck.webp"
+  },
+  {
+    "id": "LEC-S1-047",
+    "set_id": "lec-2026",
+    "card_number": "047/050",
+    "player_name": "Lospa",
+    "team": "FNC",
+    "league": "LEC",
+    "role": "SUP",
+    "rarity": "COMMON",
+    "ovr": 78,
+    "stats": {
+      "laning": 77,
+      "mechanics": 79,
+      "macro": 78,
+      "teamfight": 78,
+      "clutch": 77
+    },
+    "tags": [
+      "FNC",
+      "LEC",
+      "KR"
+    ],
+    "image_url": "assets/players/lospa.webp"
+  },
+  {
+    "id": "LEC-S1-048",
+    "set_id": "lec-2026",
+    "card_number": "048/050",
+    "player_name": "Stend",
+    "team": "SHFT",
+    "league": "LEC",
+    "role": "SUP",
+    "rarity": "COMMON",
+    "ovr": 78,
+    "stats": {
+      "laning": 77,
+      "mechanics": 78,
+      "macro": 78,
+      "teamfight": 79,
+      "clutch": 77
+    },
+    "tags": [
+      "SHFT",
+      "LEC",
+      "FR"
+    ],
+    "image_url": "assets/players/stend.webp"
+  },
+  {
+    "id": "LEC-S1-049",
+    "set_id": "lec-2026",
+    "card_number": "049/050",
+    "player_name": "Way",
+    "team": "TH",
+    "league": "LEC",
+    "role": "SUP",
+    "rarity": "COMMON",
+    "ovr": 77,
+    "stats": {
+      "laning": 76,
+      "mechanics": 77,
+      "macro": 77,
+      "teamfight": 78,
+      "clutch": 76
+    },
+    "tags": [
+      "TH",
+      "LEC",
+      "KR"
+    ],
+    "image_url": "assets/players/way.webp"
+  },
+  {
+    "id": "LEC-S1-050",
+    "set_id": "lec-2026",
+    "card_number": "050/050",
+    "player_name": "Hylissang",
+    "team": "VIT",
+    "league": "LEC",
+    "role": "SUP",
+    "rarity": "COMMON",
+    "ovr": 79,
+    "stats": {
+      "laning": 77,
+      "mechanics": 78,
+      "macro": 79,
+      "teamfight": 80,
+      "clutch": 82
+    },
+    "tags": [
+      "VIT",
+      "LEC",
+      "BG",
+      "Veteran"
+    ],
+    "image_url": "assets/players/hylissang.webp"
+  },
+  {
+    "id": "lec_larssen",
+    "card_number": "051/050",
+    "player_name": "Larssen",
+    "team": "NAVI",
+    "role": "MID",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/larssen.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  },
+  {
+    "id": "lec_slowq",
+    "card_number": "053/050",
+    "player_name": "SlowQ",
+    "team": "SK",
+    "role": "MID",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/slowq.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  },
+  {
+    "id": "lec_trymbi",
+    "card_number": "055/050",
+    "player_name": "Trymbi",
+    "team": "SHFT",
+    "role": "SUP",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/trymbi.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  },
+  {
+    "id": "lec_oscarinin",
+    "card_number": "056/050",
+    "player_name": "Oscarinin",
+    "team": "GX",
+    "role": "TOP",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/oscarinin.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  },
+  {
+    "id": "lec_flakked",
+    "card_number": "057/050",
+    "player_name": "Flakked",
+    "team": "GX",
+    "role": "ADC",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/flakked.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  },
+  {
+    "id": "lec_rooster",
+    "card_number": "058/050",
+    "player_name": "Rooster",
+    "team": "SHFT",
+    "role": "TOP",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/rooster.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  },
+  {
+    "id": "lec_sheo",
+    "card_number": "059/050",
+    "player_name": "Sheo",
+    "team": "SHFT",
+    "role": "JGL",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/sheo.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  },
+  {
+    "id": "lec_wunder",
+    "card_number": "060/050",
+    "player_name": "Wunder",
+    "team": "SK",
+    "role": "TOP",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/wunder.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  },
+  {
+    "id": "lec_skeanz",
+    "card_number": "061/050",
+    "player_name": "Skeanz",
+    "team": "SK",
+    "role": "JGL",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/skeanz.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  },
+  {
+    "id": "lec_jopa",
+    "card_number": "062/050",
+    "player_name": "Jopa",
+    "team": "SK",
+    "role": "ADC",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/jopa.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  },
+  {
+    "id": "lec_fleshy",
+    "card_number": "063/050",
+    "player_name": "Fleshy",
+    "team": "VIT",
+    "role": "SUP",
+    "rarity": "COMMON",
+    "ovr": 75,
+    "image_url": "assets/players/fleshy.webp",
+    "stats": {
+      "laning": 75,
+      "mechanics": 75,
+      "macro": 75,
+      "teamfight": 75,
+      "clutch": 75
+    }
+  }
 ]
