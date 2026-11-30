@@ -27,11 +27,11 @@ const LEC_TEAMS = [
   { code: "KC",   name: "Karmine Corp",  accent: "#38bdf8" },
   { code: "MKOI", name: "Movistar KOI",  accent: "#a855f7" },
   { code: "VIT",  name: "Team Vitality", accent: "#facc15" },
-  { code: "BDS",  name: "Team BDS",      accent: "#ec4899" },
+  { code: "SHFT", name: "Shifters",      accent: "#ec4899" },
   { code: "GX",   name: "GIANTX",        accent: "#22d3ee" },
   { code: "TH",   name: "Team Heretics", accent: "#ef4444" },
   { code: "SK",   name: "SK Gaming",     accent: "#3b82f6" },
-  { code: "RGE",  name: "Rogue",         accent: "#60a5fa" },
+  { code: "NAVI", name: "Natus Vincere", accent: "#fde047" },
 ];
 
 const ROLE_ORDER = ["TOP", "JGL", "MID", "ADC", "SUP"];

@@ -1,0 +1,4 @@
+raw_players/
+face_detection_yunet_2023mar.onnx
+sync_cards.sql
+cards.backup.json
